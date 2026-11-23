@@ -19,6 +19,11 @@ function parseCSV(text) {
 
 const KEYS = ['id','data','jezyk','cytat','kontekst','komentarz','dokument','nr','dataDokumentu','link','tematy','status','uwagi'];
 
+// Podgląd przyszłej daty: PODGLAD_DATA=2027-01-15 npm run build
+function dzisiaj() {
+  return process.env.PODGLAD_DATA || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+}
+
 export function wszystkie() {
   const [, ...rows] = parseCSV(csv);
   return rows
@@ -32,13 +37,21 @@ export function wJezyku(lang) {
 
 // Myśl dnia: najnowsza z datą publikacji <= dziś (czas Warszawy). Strona budowana codziennie.
 export function myslDnia(lang) {
-  const dzis = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+  const dzis = dzisiaj();
   const lista = wJezyku(lang);
   const dostepne = lista.filter(c => c.data <= dzis);
   return dostepne.at(-1) ?? lista[0];
 }
 
 export function opublikowane(lang) {
-  const dzis = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+  const dzis = dzisiaj();
   return wJezyku(lang).filter(c => c.data <= dzis);
+}
+
+// Odpowiednik myśli w drugim języku: ta sama data publikacji (ID są niezależne w PL i EN).
+export function wDrugimJezyku(c) {
+  const drugi = c.jezyk.toLowerCase() === 'pl' ? 'en' : 'pl';
+  const para = opublikowane(drugi).find(x => x.data === c.data);
+  if (para) return drugi === 'pl' ? `/pl/mysl/${para.id}/` : `/en/thought/${para.id}/`;
+  return drugi === 'pl' ? '/pl/' : '/en/';
 }

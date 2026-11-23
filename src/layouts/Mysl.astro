@@ -9,7 +9,7 @@ const t = T[lang];
   <section class="hero">
     <div class="kolumna">
       <p class="data" data-pagefind-ignore>{dataSlownie(c.data, lang)}</p>
-      <blockquote class="cytat"><p>„{c.cytat}”</p></blockquote>
+      <blockquote class="cytat"><p>{lang === 'en' ? `“${c.cytat}”` : `„${c.cytat}”`}</p></blockquote>
       <p class="zrodlo-krotkie"><cite>{c.dokument}</cite>{c.nr && `, ${t.nr} ${c.nr}`}{c.dataDokumentu && `, ${dataKrotko(c.dataDokumentu, lang)}`}</p>
     </div>
   </section>

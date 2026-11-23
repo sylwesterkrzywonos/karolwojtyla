@@ -2,7 +2,7 @@
 const { c, lang } = Astro.props;
 const sciezka = lang === 'pl' ? `/pl/mysl/${c.id}/` : `/en/thought/${c.id}/`;
 const url = new URL(sciezka, Astro.site).href;
-const tekst = `„${c.cytat}” – św. Jan Paweł II`;
+const tekst = lang === 'pl' ? `„${c.cytat}” – św. Jan Paweł II` : `“${c.cytat}” – St John Paul II`;
 const e = encodeURIComponent;
 const L = lang === 'pl'
   ? { tytul: 'Podziel się tą myślą', udostepnij: 'Udostępnij', kopiuj: 'Kopiuj link', skopiowano: 'Skopiowano!' }
