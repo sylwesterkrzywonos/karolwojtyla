@@ -1,11 +1,10 @@
 ---
 import Uklad from '../../layouts/Uklad.astro';
 import Mysl from '../../layouts/Mysl.astro';
+import Zapis from '../../components/Zapis.astro';
 import { myslDnia } from '../../lib/cytaty.js';
-import { T } from '../../lib/teksty.js';
-const lang = 'pl';
-const c = myslDnia(lang);
+const c = myslDnia('pl');
 ---
-<Uklad lang={lang}>
-  {c && <Mysl c={c} lang={lang}><p class="mail" data-pagefind-ignore>{T[lang].mail}</p></Mysl>}
+<Uklad lang="pl">
+  {c && <Mysl c={c} lang="pl"><Zapis /></Mysl>}
 </Uklad>

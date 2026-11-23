@@ -1,0 +1,32 @@
+---
+// Formularz zapisu do Kit (form 10229174, wersja PL). Działa też bez JS (zwykły POST).
+---
+<section class="zapis" data-pagefind-ignore>
+  <h2>Myśl dnia w Twojej skrzynce</h2>
+  <p>Codziennie rano jedna krótka myśl z kontekstem i źródłem. Bez reklam.</p>
+  <form id="zapis-form" action="https://app.kit.com/forms/10229174/subscriptions" method="post">
+    <label class="sr" for="zapis-email">Adres e-mail</label>
+    <input id="zapis-email" type="email" name="email_address" required placeholder="Twój adres e-mail" autocomplete="email" />
+    <button type="submit">Zapisz się</button>
+  </form>
+  <p class="zapis-info" id="zapis-info" role="status">Potwierdzisz zapis w mailu. Wypiszesz się jednym kliknięciem. <a href="/pl/prywatnosc/">Prywatność</a></p>
+</section>
+<script is:inline>
+(() => {
+  const f = document.getElementById('zapis-form'); const info = document.getElementById('zapis-info');
+  if (!f) return;
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Zapisuję…';
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error();
+      f.hidden = true;
+      info.textContent = 'Dziękujemy! Sprawdź skrzynkę i kliknij „Potwierdzam zapis”.';
+    } catch {
+      btn.disabled = false; btn.textContent = 'Zapisz się';
+      info.textContent = 'Nie udało się zapisać. Sprawdź adres i spróbuj jeszcze raz.';
+    }
+  });
+})();
+</script>

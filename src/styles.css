@@ -69,3 +69,14 @@ h1 { font-family: var(--display); font-weight: 600; font-size: 2.6rem; line-heig
   .cytat p { animation: pojaw .8s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes pojaw { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.zapis { margin: 2.5rem 0 0; padding: 1.6rem 1.5rem; background: var(--atrament); color: var(--tlo); border-radius: 1.25rem; }
+.zapis h2 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; line-height: 1.15; margin: 0 0 .4rem; }
+.zapis p { margin: 0 0 1rem; opacity: .9; }
+.zapis form { display: flex; flex-wrap: wrap; gap: .6rem; }
+.zapis input { flex: 1 1 14rem; font: inherit; padding: .8rem 1rem; border-radius: 999px; border: 0; background: var(--tlo); color: var(--atrament); }
+.zapis button { font: 700 1rem var(--sans); padding: .8rem 1.4rem; border-radius: 999px; border: 0; background: var(--zolty); color: #14213d; cursor: pointer; }
+.zapis button:disabled { opacity: .7; }
+.zapis .zapis-info { font-size: .85rem; margin: .9rem 0 0; opacity: .8; }
+.zapis .zapis-info a { color: inherit; }
