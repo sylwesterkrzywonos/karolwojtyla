@@ -1,0 +1,12 @@
+---
+import Uklad from '../../../layouts/Uklad.astro';
+import { opublikowane } from '../../../lib/cytaty.js';
+import { T } from '../../../lib/teksty.js';
+const lista = opublikowane('en').reverse();
+---
+<Uklad lang="en" tytul={T['en'].archiwum}>
+  <h1>{T['en'].archiwum}</h1>
+  <ul data-pagefind-ignore>
+    {lista.map(c => <li><a href={`/en/thought/${c.id}/`}>{c.data}</a> – {c.cytat.slice(0, 90)}…</li>)}
+  </ul>
+</Uklad>

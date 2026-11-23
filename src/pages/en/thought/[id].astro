@@ -1,0 +1,14 @@
+---
+import Uklad from '../../../layouts/Uklad.astro';
+import Mysl from '../../../layouts/Mysl.astro';
+import { opublikowane } from '../../../lib/cytaty.js';
+export function getStaticPaths() {
+  return opublikowane('en').map(c => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+const inny = 'en' === 'pl' ? `/en/thought/${c.id}/` : `/pl/mysl/${c.id}/`;
+---
+<Uklad lang="en" tytul={c.dokument} inny={inny}>
+  <p data-pagefind-ignore>{c.data}</p>
+  <Mysl c={c} lang="en" />
+</Uklad>

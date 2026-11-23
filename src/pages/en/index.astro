@@ -1,0 +1,13 @@
+---
+import Uklad from '../../layouts/Uklad.astro';
+import Mysl from '../../layouts/Mysl.astro';
+import { myslDnia } from '../../lib/cytaty.js';
+import { T } from '../../lib/teksty.js';
+const lang = 'en';
+const c = myslDnia(lang);
+---
+<Uklad lang={lang}>
+  <p data-pagefind-ignore>{T[lang].mysl} · {c?.data}</p>
+  {c ? <Mysl c={c} lang={lang} /> : <p>—</p>}
+  <p data-pagefind-ignore><em>{T[lang].mail}</em></p>
+</Uklad>

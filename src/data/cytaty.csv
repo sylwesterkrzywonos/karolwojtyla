@@ -1,0 +1,3 @@
+ID,Data publikacji,Język,Cytat,Kontekst,Komentarz,Dokument,Nr / akapit,Data dokumentu,Link (vatican.va),Tematy,Status,Uwagi
+000,2026-12-30,PL,"PRZYKŁAD – tu będzie urywek z vatican.va.","PRZYKŁAD – kiedy, gdzie i do kogo.","PRZYKŁAD – 2–4 zdania komentarza.","Przykładowy dokument",1,1978-10-22,https://www.vatican.va/content/john-paul-ii/pl.html,"nadzieja",zatwierdzony,wiersz testowy – usunąć
+000,2026-12-30,EN,"EXAMPLE – an excerpt from vatican.va.","EXAMPLE – when, where, to whom.","EXAMPLE – 2–4 sentences of reflection.","Sample document",1,1978-10-22,https://www.vatican.va/content/john-paul-ii/en.html,"hope",zatwierdzony,test row – delete

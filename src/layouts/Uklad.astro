@@ -1,0 +1,49 @@
+---
+import { T } from '../lib/teksty.js';
+const { lang = 'pl', tytul, inny = lang === 'pl' ? '/en/' : '/pl/' } = Astro.props;
+const t = T[lang];
+const p = `/${lang}/`;
+const pod = lang === 'pl'
+  ? { archiwum: 'archiwum/', szukaj: 'szukaj/', o: 'o-projekcie/', zrodla: 'zrodla/', pryw: 'prywatnosc/' }
+  : { archiwum: 'archive/', szukaj: 'search/', o: 'about/', zrodla: 'sources/', pryw: 'privacy/' };
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{tytul ? `${tytul} | ${t.nazwa}` : t.nazwa}</title>
+  <link rel="alternate" hreflang={lang === 'pl' ? 'en' : 'pl'} href={inny} />
+  <style is:global>
+    :root { --tekst:#1f1d1a; --tlo:#fbf8f3; --akcent:#8a1c1c; --szary:#6b655d; }
+    @media (prefers-color-scheme: dark) { :root { --tekst:#ece7df; --tlo:#1a1816; --akcent:#e07a6a; --szary:#a59d92; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--tlo); color:var(--tekst); font:18px/1.6 Georgia, 'Times New Roman', serif; }
+    header, main, footer { max-width: 680px; margin: 0 auto; padding: 1rem 1.25rem; }
+    header { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:baseline; justify-content:space-between; }
+    header a.marka { font-weight:bold; color:var(--tekst); text-decoration:none; }
+    nav a, footer a { color:var(--szary); font:15px system-ui, sans-serif; margin-right:.8rem; }
+    a { color:var(--akcent); }
+    blockquote { font-size:1.35rem; margin:1.5rem 0; padding-left:1rem; border-left:3px solid var(--akcent); }
+    h2 { font:600 .85rem system-ui, sans-serif; text-transform:uppercase; letter-spacing:.06em; color:var(--szary); margin-top:2rem; }
+    footer { font-size:14px; color:var(--szary); border-top:1px solid #8883; margin-top:3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="marka" href={p}>{t.nazwa}</a>
+    <nav>
+      <a href={p + pod.archiwum}>{t.archiwum}</a>
+      <a href={p + pod.szukaj}>{t.szukaj}</a>
+      <a href={p + pod.o}>{t.oProjekcie}</a>
+      <a href={inny} hreflang={lang === 'pl' ? 'en' : 'pl'}>{t.inny}</a>
+    </nav>
+  </header>
+  <main data-pagefind-body><slot /></main>
+  <footer>
+    <a href={p + pod.zrodla}>{t.zrodla}</a>
+    <a href={p + pod.pryw}>{t.prywatnosc}</a>
+    <p>Teksty św. Jana Pawła II © Libreria Editrice Vaticana.</p>
+  </footer>
+</body>
+</html>
