@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://karolwojtyla.pl/sitemap-index.xml

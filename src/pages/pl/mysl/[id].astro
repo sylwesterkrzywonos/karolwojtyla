@@ -8,7 +8,6 @@ export function getStaticPaths() {
 const { c } = Astro.props;
 const inny = 'pl' === 'pl' ? `/en/thought/${c.id}/` : `/pl/mysl/${c.id}/`;
 ---
-<Uklad lang="pl" tytul={c.dokument} inny={inny}>
-  <p data-pagefind-ignore>{c.data}</p>
+<Uklad lang="pl" tytul={`„${c.cytat}”`} opis={`${c.cytat} – ${c.dokument}${c.nr ? ", " + c.nr : ""}. ${c.komentarz}`.slice(0,160)} inny={inny}>
   <Mysl c={c} lang="pl" />
 </Uklad>

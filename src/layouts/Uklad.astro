@@ -5,13 +5,17 @@ import '@fontsource/manrope/600.css';
 import '@fontsource/manrope/700.css';
 import '../styles.css';
 import { T } from '../lib/teksty.js';
-const { lang = 'pl', tytul, inny = lang === 'pl' ? '/en/' : '/pl/' } = Astro.props;
+const { lang = 'pl', tytul, opis, inny = lang === 'pl' ? '/en/' : '/pl/' } = Astro.props;
 const t = T[lang];
 const p = `/${lang}/`;
 const pod = lang === 'pl'
   ? { archiwum: 'archiwum/', szukaj: 'szukaj/', o: 'o-projekcie/', zrodla: 'zrodla/', pryw: 'prywatnosc/' }
   : { archiwum: 'archive/', szukaj: 'search/', o: 'about/', zrodla: 'sources/', pryw: 'privacy/' };
 const innyLang = lang === 'pl' ? 'en' : 'pl';
+const kanon = new URL(Astro.url.pathname, Astro.site).href;
+const opisStrony = opis || t.opis;
+const pelnyTytul = tytul ? `${tytul} – ${t.nazwa}` : t.nazwa;
+const og = new URL('/og.png', Astro.site).href;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -20,8 +24,22 @@ const innyLang = lang === 'pl' ? 'en' : 'pl';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#ffd23f" />
-  <title>{tytul ? `${tytul} – ${t.nazwa}` : t.nazwa}</title>
-  <link rel="alternate" hreflang={innyLang} href={inny} />
+  <title>{pelnyTytul}</title>
+  <meta name="description" content={opisStrony} />
+  <link rel="canonical" href={kanon} />
+  <link rel="alternate" hreflang={lang} href={kanon} />
+  <link rel="alternate" hreflang={innyLang} href={new URL(inny, Astro.site).href} />
+  <link rel="alternate" hreflang="x-default" href={new URL('/pl/', Astro.site).href} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={t.nazwa} />
+  <meta property="og:title" content={pelnyTytul} />
+  <meta property="og:description" content={opisStrony} />
+  <meta property="og:url" content={kanon} />
+  <meta property="og:image" content={og} />
+  <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_GB'} />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
   <div class="gora">
