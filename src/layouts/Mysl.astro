@@ -1,15 +1,14 @@
 ---
 import { T } from '../lib/teksty.js';
-const { c, lang } = Astro.props;
+import { dataSlownie, dataKrotko } from '../lib/data.js';
+const { c, lang, pokazDate = true } = Astro.props;
 const t = T[lang];
 ---
 <article>
-  <blockquote>„{c.cytat}”</blockquote>
-  <h2>{t.kontekst}</h2>
-  <p>{c.kontekst}</p>
-  <h2>{t.komentarz}</h2>
-  <p>{c.komentarz}</p>
-  <h2>{t.zrodlo}</h2>
-  <p>{c.dokument}{c.nr && `, ${c.nr}`}{c.dataDokumentu && ` (${c.dataDokumentu})`}<br />
-  <a href={c.link} rel="noopener">{t.czytaj}</a></p>
+  {pokazDate && <p class="data" data-pagefind-ignore>{dataSlownie(c.data, lang)}</p>}
+  <blockquote class="cytat"><p>{c.cytat}</p></blockquote>
+  <p class="zrodlo-krotkie"><cite>{c.dokument}</cite>{c.nr && `, ${t.nr} ${c.nr}`}{c.dataDokumentu && `, ${dataKrotko(c.dataDokumentu, lang)}`}</p>
+  {c.kontekst && <section class="blok"><h2>{t.kontekst}</h2><p>{c.kontekst}</p></section>}
+  {c.komentarz && <section class="blok refleksja"><h2>{t.komentarz}</h2><p>{c.komentarz}</p></section>}
+  {c.link && <section class="blok"><a class="do-dokumentu" href={c.link} rel="noopener">{t.czytaj}</a></section>}
 </article>
