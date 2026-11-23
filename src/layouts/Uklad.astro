@@ -1,14 +1,8 @@
 ---
-import '@fontsource/cormorant-garamond/latin-ext-500.css';
-import '@fontsource/cormorant-garamond/latin-ext-600.css';
-import '@fontsource/cormorant-garamond/latin-ext-500-italic.css';
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
-import '@fontsource/mulish/latin-ext-400.css';
-import '@fontsource/mulish/latin-ext-600.css';
-import '@fontsource/mulish/400.css';
-import '@fontsource/mulish/600.css';
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource/manrope/400.css';
+import '@fontsource/manrope/600.css';
+import '@fontsource/manrope/700.css';
 import '../styles.css';
 import { T } from '../lib/teksty.js';
 const { lang = 'pl', tytul, inny = lang === 'pl' ? '/en/' : '/pl/' } = Astro.props;
@@ -25,19 +19,22 @@ const innyLang = lang === 'pl' ? 'en' : 'pl';
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffd23f" />
   <title>{tytul ? `${tytul} – ${t.nazwa}` : t.nazwa}</title>
   <link rel="alternate" hreflang={innyLang} href={inny} />
 </head>
 <body>
-  <header class="kolumna naglowek">
-    <a class="marka" href={p}>{t.marka1} <span>{t.marka2}</span></a>
-    <nav class="menu">
-      <a href={p + pod.archiwum}>{t.archiwum}</a>
-      <a href={p + pod.szukaj}>{t.szukaj}</a>
-      <a href={inny} hreflang={innyLang} lang={innyLang}>{innyLang.toUpperCase()}</a>
-    </nav>
-  </header>
-  <main class="kolumna" data-pagefind-body><slot /></main>
+  <div class="gora">
+    <header class="kolumna naglowek">
+      <a class="marka" href={p}><i aria-hidden="true"></i>{t.nazwa}</a>
+      <nav class="menu">
+        <a href={p + pod.archiwum}>{t.archiwum}</a>
+        <a href={p + pod.szukaj}>{t.szukaj}</a>
+        <a class="jezyk" href={inny} hreflang={innyLang} lang={innyLang}>{innyLang.toUpperCase()}</a>
+      </nav>
+    </header>
+  </div>
+  <main data-pagefind-body><slot /></main>
   <footer class="kolumna stopka">
     <nav>
       <a href={p + pod.o}>{t.oProjekcie}</a>

@@ -7,6 +7,5 @@ const lang = 'en';
 const c = myslDnia(lang);
 ---
 <Uklad lang={lang}>
-  {c && <Mysl c={c} lang={lang} />}
-  <p class="mail" data-pagefind-ignore>{T[lang].mail}</p>
+  {c && <Mysl c={c} lang={lang}><p class="mail" data-pagefind-ignore>{T[lang].mail}</p></Mysl>}
 </Uklad>
