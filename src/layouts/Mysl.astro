@@ -1,6 +1,7 @@
 ---
 import { T } from '../lib/teksty.js';
 import { dataSlownie, dataKrotko } from '../lib/data.js';
+import Udostepnij from '../components/Udostepnij.astro';
 const { c, lang } = Astro.props;
 const t = T[lang];
 ---
@@ -17,6 +18,7 @@ const t = T[lang];
       {c.kontekst && <section class="karta"><h2>{t.kontekst}</h2><p>{c.kontekst}</p></section>}
       {c.komentarz && <section class="karta refleksja"><h2>{t.komentarz}</h2><p>{c.komentarz}</p></section>}
     </div>
+    <Udostepnij c={c} lang={lang} />
     {c.link && <a class="do-dokumentu" href={c.link} rel="noopener">{t.czytaj}</a>}
     <slot />
   </div>

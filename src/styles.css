@@ -80,3 +80,10 @@ h1 { font-family: var(--display); font-weight: 600; font-size: 2.6rem; line-heig
 .zapis button:disabled { opacity: .7; }
 .zapis .zapis-info { font-size: .85rem; margin: .9rem 0 0; opacity: .8; }
 .zapis .zapis-info a { color: inherit; }
+
+.udostepnij { margin: 1.5rem 0 0; }
+.udostepnij h2 { font: 700 1rem/1.3 var(--sans); margin: 0 0 .6rem; }
+.ud-przyciski { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ud-przyciski a, .ud-przyciski button { font: 600 .9rem var(--sans); padding: .55rem 1rem; border-radius: 999px; border: 1.5px solid var(--linia); background: var(--tlo); color: var(--atrament); text-decoration: none; cursor: pointer; }
+.ud-przyciski a:hover, .ud-przyciski button:hover { border-color: var(--atrament); }
+.ud-przyciski .ud-natywne { background: var(--zolty); border-color: var(--zolty); color: #14213d; }

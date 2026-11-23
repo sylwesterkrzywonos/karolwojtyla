@@ -1,0 +1,31 @@
+---
+const { c, lang } = Astro.props;
+const sciezka = lang === 'pl' ? `/pl/mysl/${c.id}/` : `/en/thought/${c.id}/`;
+const url = new URL(sciezka, Astro.site).href;
+const tekst = `„${c.cytat}” – św. Jan Paweł II`;
+const e = encodeURIComponent;
+const L = lang === 'pl'
+  ? { tytul: 'Podziel się tą myślą', udostepnij: 'Udostępnij', kopiuj: 'Kopiuj link', skopiowano: 'Skopiowano!' }
+  : { tytul: 'Share this thought', udostepnij: 'Share', kopiuj: 'Copy link', skopiowano: 'Copied!' };
+---
+<section class="udostepnij" data-pagefind-ignore>
+  <h2>{L.tytul}</h2>
+  <div class="ud-przyciski">
+    <button type="button" class="ud-natywne" data-url={url} data-tekst={tekst} hidden>{L.udostepnij}</button>
+    <a href={`https://wa.me/?text=${e(tekst + ' ' + url)}`} target="_blank" rel="noopener">WhatsApp</a>
+    <a href={`https://www.facebook.com/sharer/sharer.php?u=${e(url)}`} target="_blank" rel="noopener">Facebook</a>
+    <a href={`https://x.com/intent/post?text=${e(tekst)}&url=${e(url)}`} target="_blank" rel="noopener">X</a>
+    <a href={`mailto:?subject=${e(lang === 'pl' ? 'Myśl dnia' : 'Thought of the day')}&body=${e(tekst + '\n\n' + url)}`}>E-mail</a>
+    <button type="button" class="ud-kopiuj" data-url={url} data-ok={L.skopiowano}>{L.kopiuj}</button>
+  </div>
+</section>
+<script is:inline>
+(() => {
+  document.querySelectorAll('.ud-natywne').forEach(b => {
+    if (navigator.share) { b.hidden = false; b.onclick = () => navigator.share({ title: document.title, text: b.dataset.tekst, url: b.dataset.url }).catch(() => {}); }
+  });
+  document.querySelectorAll('.ud-kopiuj').forEach(b => {
+    b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.url); const t = b.textContent; b.textContent = b.dataset.ok; setTimeout(() => b.textContent = t, 2000); } catch {} };
+  });
+})();
+</script>
