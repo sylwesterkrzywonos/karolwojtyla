@@ -1,0 +1,15 @@
+---
+// Przyciski darowizn (strona O projekcie). Linki jak w stopce.
+const { lang = 'pl' } = Astro.props;
+const L = lang === 'pl'
+  ? { h: 'Wesprzyj projekt', p: 'Strona i mail są bezpłatne i bez reklam. Jeśli myśli dnia są dla Ciebie ważne, możesz pomóc pokryć koszty i czas pracy.', a: ['Postaw kawę (BLIK, karta)', 'https://buycoffee.to/karolwojtyla'], b: ['PayPal', 'https://paypal.me/karolwojtylapl'] }
+  : { h: 'Support the project', p: 'The website and email are free and ad-free. If the daily thoughts matter to you, you can help cover the costs and the time it takes.', a: ['Support via PayPal', 'https://paypal.me/karolwojtylapl'], b: ['Buy us a coffee', 'https://buycoffee.to/karolwojtyla'] };
+---
+<section class="wesprzyj" data-pagefind-ignore>
+  <h2>{L.h}</h2>
+  <p>{L.p}</p>
+  <div class="ud-przyciski">
+    <a class="glowny" href={L.a[1]} rel="noopener">{L.a[0]}</a>
+    <a href={L.b[1]} rel="noopener">{L.b[0]}</a>
+  </div>
+</section>

@@ -95,3 +95,9 @@ h1.data { font-family: var(--sans); line-height: 1.4; }
 .chmura { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; list-style: none; }
 .chmura small { color: var(--szary); margin-left: .3rem; }
 .wstep { color: var(--szary); margin: -.5rem 0 1.5rem; }
+.tresc h2 { font: 700 1.15rem/1.3 var(--sans); margin: 2rem 0 .5rem; }
+.tresc ul { padding-left: 1.2rem; }
+.tresc li { margin: .3rem 0; }
+.wesprzyj { margin: 2.5rem 0 0; padding: 1.6rem 1.5rem; background: var(--zolty); color: #14213d; border-radius: 1.25rem; }
+.wesprzyj h2 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; line-height: 1.15; margin: 0 0 .4rem; }
+.wesprzyj .glowny { background: #14213d; color: #fff; border-color: #14213d; }

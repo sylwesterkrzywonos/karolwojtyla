@@ -1,4 +1,29 @@
 ---
 import Uklad from '../../../layouts/Uklad.astro';
+import Wesprzyj from '../../../components/Wesprzyj.astro';
 ---
-<Uklad lang="en" tytul="About" inny="/pl/o-projekcie/"><div class="kolumna"><h1>About</h1><p>To be written (by 27.12).</p></div></Uklad>
+<Uklad lang="en" tytul="About" opis="Thought of the Day – Karol Wojtyła: one short thought of St John Paul II every day, with context, a reflection and the source. On the website and by email." inny="/pl/o-projekcie/">
+  <div class="kolumna tresc">
+    <h1>About</h1>
+    <p>“Thought of the Day – Karol Wojtyła” brings you one short thought of St John Paul II every day. Each comes with context, a brief reflection and the exact source: the document, the paragraph number and a link to the full text on vatican.va.</p>
+
+    <h2>How it works</h2>
+    <ul>
+      <li>A new thought appears on the website early every morning (Polish time).</li>
+      <li>You can also receive it by email every morning at 5:00 Polish time. It is free, and you can unsubscribe with one click.</li>
+      <li>All earlier thoughts are in the <a href="/en/archive/">archive</a> and under <a href="/en/topics/">topics</a>, and the <a href="/en/search/">search</a> helps you find a specific word.</li>
+      <li>The website is available in English and Polish.</li>
+    </ul>
+
+    <h2>Where the quotations come from</h2>
+    <p>We use only official texts published on vatican.va: encyclicals, exhortations, letters, homilies and addresses. Each quotation is given word for word in the official translation. The context and reflection are our own writing. See <a href="/en/sources/">Sources and copyright</a> for details.</p>
+
+    <h2>Who runs the project</h2>
+    <p>The project is run by Sylwester Krzywonos as a private, independent initiative. It is not an official website of the Holy See, the Libreria Editrice Vaticana or any Church institution.</p>
+
+    <h2>Contact</h2>
+    <p>Questions, comments and suggestions: <a href="mailto:info@karolwojtyla.pl">info@karolwojtyla.pl</a>.</p>
+
+    <Wesprzyj lang="en" />
+  </div>
+</Uklad>
