@@ -7,7 +7,7 @@ const SITE = 'https://karolwojtyla.pl';
 const KAWA = 'https://buycoffee.to/karolwojtyla'; // do potwierdzenia po założeniu konta
 
 const KEYS = ['id','data','jezyk','cytat','kontekst','komentarz','dokument','nr','dataDokumentu','link','tematy','status','uwagi'];
-function parseCSV(text) {
+export function parseCSV(text) {
   const rows = []; let row = [], f = '', q = false;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
@@ -107,7 +107,8 @@ export function mail(c, lang) {
   ${t.stopka1}<br>
   <a href="${KAWA}" style="color:#1f5bd8;font-weight:bold;">${t.kawa}</a><br>
   ${t.prawa}<br>
-  <a href="{{ unsubscribe_url }}" style="color:#5b6478;">${t.rezygnacja}</a>
+  <a href="{{ unsubscribe_url }}" style="color:#5b6478;">${t.rezygnacja}</a><br>
+  {{ address }}
 </td></tr>
 
 </table>

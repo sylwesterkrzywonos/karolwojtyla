@@ -1,0 +1,81 @@
+// Planuje w Kit jutrzejszy mail z myślą dnia na 5:00 czasu polskiego.
+// Uruchamiane codziennie przez GitHub Actions (.github/workflows/mail.yml).
+// Wymaga sekretu KIT_API_KEY. Opcjonalnie: KIT_TEMPLATE_ID (szablon typu „Starting point”),
+// MAIL_OD (pierwszy dzień wysyłki), DATA (ręcznie: RRRR-MM-DD), PROBA=1 (tylko podgląd, bez wysyłki).
+import fs from 'fs';
+import { parseCSV, mail } from './mail.mjs';
+
+const API = 'https://api.kit.com/v4';
+const KEY = process.env.KIT_API_KEY;
+const MAIL_OD = process.env.MAIL_OD || '2027-01-01';
+const GODZINA = 5; // czas polski
+const LANG = 'pl';
+
+function jutroWarszawa() {
+  const d = new Date(Date.now() + 24 * 3600 * 1000);
+  return d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+}
+
+// Godzina 5:00 w Warszawie dla danej daty jako ISO UTC (uwzględnia czas letni).
+function piataWarszawa(data) {
+  for (const off of [1, 2]) {
+    const utc = new Date(`${data}T${String(GODZINA - off).padStart(2, '0')}:00:00Z`);
+    const h = Number(utc.toLocaleString('en-GB', { timeZone: 'Europe/Warsaw', hour: '2-digit', hour12: false }));
+    if (h === GODZINA) return utc.toISOString();
+  }
+  throw new Error('Nie umiem policzyć godziny wysyłki dla ' + data);
+}
+
+async function kit(path, opts = {}) {
+  const r = await fetch(API + path, {
+    ...opts,
+    headers: { 'X-Kit-Api-Key': KEY, 'Accept': 'application/json', 'Content-Type': 'application/json', ...(opts.headers || {}) },
+  });
+  const txt = await r.text();
+  if (!r.ok) throw new Error(`Kit ${opts.method || 'GET'} ${path}: ${r.status} ${txt}`);
+  return txt ? JSON.parse(txt) : {};
+}
+
+async function jestJuz(opis) {
+  let after = null;
+  for (let i = 0; i < 20; i++) {
+    const q = `/broadcasts?per_page=500${after ? `&after=${after}` : ''}`;
+    const res = await kit(q);
+    if ((res.broadcasts || []).some(b => b.description === opis)) return true;
+    if (!res.pagination?.has_next_page) return false;
+    after = res.pagination.end_cursor;
+  }
+  return false;
+}
+
+const data = process.env.DATA || jutroWarszawa();
+if (data < MAIL_OD) { console.log(`Pomijam ${data}: wysyłka startuje ${MAIL_OD}.`); process.exit(0); }
+
+const wszystkie = parseCSV(fs.readFileSync(new URL('../src/data/cytaty.csv', import.meta.url), 'utf8'));
+const c = wszystkie.find(x => x.jezyk === LANG.toUpperCase() && x.data === data && ['zatwierdzony', 'opublikowany'].includes(x.status));
+if (!c) { console.log(`Brak myśli ${LANG.toUpperCase()} na ${data} – nic nie wysyłam.`); process.exit(0); }
+
+const m = mail(c, LANG);
+const opis = `mysl-dnia-${LANG}-${data}`;
+const szablon = process.env.KIT_TEMPLATE_ID ? Number(process.env.KIT_TEMPLATE_ID) : null;
+// Szablon „Starting point” bierze cały HTML; klasyczny – tylko treść <body>.
+const tresc = szablon ? m.html : m.html.replace(/^[\s\S]*<body[^>]*>/, '').replace(/<\/body>[\s\S]*$/, '');
+const sendAt = piataWarszawa(data);
+
+console.log(`${data} | ${m.subject} | wysyłka ${sendAt}`);
+if (process.env.PROBA) { fs.writeFileSync('podglad-maila.html', m.html); console.log('PROBA: zapisano podglad-maila.html, nic nie wysłano.'); process.exit(0); }
+if (!KEY) { console.error('Brak KIT_API_KEY.'); process.exit(1); }
+if (await jestJuz(opis)) { console.log('Już zaplanowany – pomijam.'); process.exit(0); }
+
+const body = {
+  subject: m.subject,
+  preview_text: m.preheader,
+  description: opis,
+  content: tresc,
+  public: false,
+  published_at: sendAt,
+  send_at: sendAt,
+};
+if (szablon) body.email_template_id = szablon;
+const res = await kit('/broadcasts', { method: 'POST', body: JSON.stringify(body) });
+console.log(`Zaplanowano broadcast ${res.broadcast?.id} (${res.broadcast?.status}).`);

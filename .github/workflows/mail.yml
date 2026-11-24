@@ -1,0 +1,26 @@
+name: Mail z myślą dnia
+on:
+  schedule:
+    - cron: '15 18 * * *'   # codziennie wieczorem planuje jutrzejszy mail na 5:00 czasu polskiego
+  workflow_dispatch:
+    inputs:
+      data:
+        description: 'Data myśli (RRRR-MM-DD), puste = jutro'
+        required: false
+      proba:
+        description: 'Tylko podgląd, bez wysyłki (1 = tak)'
+        required: false
+jobs:
+  zaplanuj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/wyslij.mjs
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+          KIT_TEMPLATE_ID: ${{ vars.KIT_TEMPLATE_ID }}
+          DATA: ${{ inputs.data }}
+          PROBA: ${{ inputs.proba }}
