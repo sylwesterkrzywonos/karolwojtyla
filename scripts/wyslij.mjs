@@ -36,16 +36,17 @@ async function kit(path, opts = {}) {
   return txt ? JSON.parse(txt) : {};
 }
 
-async function jestJuz(opis) {
+async function znajdz(opis) {
   let after = null;
   for (let i = 0; i < 20; i++) {
     const q = `/broadcasts?per_page=500${after ? `&after=${after}` : ''}`;
     const res = await kit(q);
-    if ((res.broadcasts || []).some(b => b.description === opis)) return true;
-    if (!res.pagination?.has_next_page) return false;
+    const b = (res.broadcasts || []).find(b => b.description === opis);
+    if (b) return b;
+    if (!res.pagination?.has_next_page) return null;
     after = res.pagination.end_cursor;
   }
-  return false;
+  return null;
 }
 
 const data = process.env.DATA || jutroWarszawa();
@@ -55,9 +56,11 @@ const wszystkie = parseCSV(fs.readFileSync(new URL('../src/data/cytaty.csv', imp
 const c = wszystkie.find(x => x.jezyk === LANG.toUpperCase() && x.data === data && ['zatwierdzony', 'opublikowany'].includes(x.status));
 if (!c) { console.log(`Brak myśli ${LANG.toUpperCase()} na ${data} – nic nie wysyłam.`); process.exit(0); }
 
-const m = mail(c, LANG);
+const szablonId = process.env.KIT_TEMPLATE_ID ? Number(process.env.KIT_TEMPLATE_ID) : null;
+// Klasyczny szablon Kit sam dodaje stopkę z rezygnacją i adresem.
+const m = mail(c, LANG, { stopkaKit: !szablonId });
 const opis = `mysl-dnia-${LANG}-${data}`;
-const szablon = process.env.KIT_TEMPLATE_ID ? Number(process.env.KIT_TEMPLATE_ID) : null;
+const szablon = szablonId;
 // Szablon „Starting point” bierze cały HTML; klasyczny – tylko treść <body>.
 const tresc = szablon ? m.html : m.html.replace(/^[\s\S]*<body[^>]*>/, '').replace(/<\/body>[\s\S]*$/, '');
 const sendAt = piataWarszawa(data);
@@ -65,7 +68,8 @@ const sendAt = piataWarszawa(data);
 console.log(`${data} | ${m.subject} | wysyłka ${sendAt}`);
 if (process.env.PROBA) { fs.writeFileSync('podglad-maila.html', m.html); console.log('PROBA: zapisano podglad-maila.html, nic nie wysłano.'); process.exit(0); }
 if (!KEY) { console.error('Brak KIT_API_KEY.'); process.exit(1); }
-if (await jestJuz(opis)) { console.log('Już zaplanowany – pomijam.'); process.exit(0); }
+const istniejacy = await znajdz(opis);
+if (istniejacy && !process.env.NADPISZ) { console.log('Już zaplanowany – pomijam.'); process.exit(0); }
 
 const body = {
   subject: m.subject,
@@ -77,5 +81,7 @@ const body = {
   send_at: sendAt,
 };
 if (szablon) body.email_template_id = szablon;
-const res = await kit('/broadcasts', { method: 'POST', body: JSON.stringify(body) });
-console.log(`Zaplanowano broadcast ${res.broadcast?.id} (${res.broadcast?.status}).`);
+const res = istniejacy
+  ? await kit(`/broadcasts/${istniejacy.id}`, { method: 'PUT', body: JSON.stringify(body) })
+  : await kit('/broadcasts', { method: 'POST', body: JSON.stringify(body) });
+console.log(`${istniejacy ? 'Zaktualizowano' : 'Zaplanowano'} broadcast ${res.broadcast?.id} (${res.broadcast?.status}).`);

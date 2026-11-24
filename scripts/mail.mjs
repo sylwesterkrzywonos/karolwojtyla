@@ -44,7 +44,7 @@ const L = {
   },
 };
 
-export function mail(c, lang) {
+export function mail(c, lang, { stopkaKit = false } = {}) {
   const t = L[lang];
   const d = new Date(c.data + 'T12:00:00Z');
   const dzienTyg = d.toLocaleDateString(t.loc, { weekday: 'long', timeZone: 'UTC' });
@@ -106,9 +106,9 @@ export function mail(c, lang) {
 <tr><td style="border-top:1px solid #e6e9f0;padding:20px 28px 26px;font-size:12px;line-height:1.6;color:#5b6478;">
   ${t.stopka1}<br>
   <a href="${KAWA}" style="color:#1f5bd8;font-weight:bold;">${t.kawa}</a><br>
-  ${t.prawa}<br>
-  <a href="{{ unsubscribe_url }}" style="color:#5b6478;">${t.rezygnacja}</a><br>
-  {{ address }}
+  ${t.prawa}${stopkaKit ? '' : '<br>'}
+  ${stopkaKit ? '' : `<a href="{{ unsubscribe_url }}" style="color:#5b6478;">${t.rezygnacja}</a><br>
+  {{ address }}`}
 </td></tr>
 
 </table>
