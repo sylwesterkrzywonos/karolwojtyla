@@ -48,6 +48,13 @@ export function opublikowane(lang) {
   return wJezyku(lang).filter(c => c.data <= dzis);
 }
 
+// Odpowiednik myśli w drugim języku (ścieżka) albo null.
+export function paraMysli(c) {
+  const drugi = c.jezyk.toLowerCase() === 'pl' ? 'en' : 'pl';
+  const para = opublikowane(drugi).find(x => x.data === c.data);
+  return para ? (drugi === 'pl' ? `/pl/mysl/${para.id}/` : `/en/thought/${para.id}/`) : null;
+}
+
 // Odpowiednik myśli w drugim języku: ta sama data publikacji (ID są niezależne w PL i EN).
 export function wDrugimJezyku(c) {
   const drugi = c.jezyk.toLowerCase() === 'pl' ? 'en' : 'pl';

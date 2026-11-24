@@ -2,13 +2,16 @@
 import { T } from '../lib/teksty.js';
 import { dataSlownie, dataKrotko } from '../lib/data.js';
 import Udostepnij from '../components/Udostepnij.astro';
+import { tematy, tematyMysli, slug, sciezkaTematow } from '../lib/seo.js';
 const { c, lang } = Astro.props;
 const t = T[lang];
+const istniejace = new Set(tematy(lang).map(x => x.slug));
+const linkiTematow = tematyMysli(c).filter(n => istniejace.has(slug(n))).map(n => ({ n, href: sciezkaTematow(lang) + slug(n) + '/' }));
 ---
 <article>
   <section class="hero">
     <div class="kolumna">
-      <p class="data" data-pagefind-ignore>{dataSlownie(c.data, lang)}</p>
+      <h1 class="data" data-pagefind-ignore>{dataSlownie(c.data, lang)}<span class="sr"> – {t.h1}</span></h1>
       <blockquote class="cytat"><p>{lang === 'en' ? `“${c.cytat}”` : `„${c.cytat}”`}</p></blockquote>
       <p class="zrodlo-krotkie"><cite>{c.dokument}</cite>{c.nr && `, ${t.nr} ${c.nr}`}{c.dataDokumentu && `, ${dataKrotko(c.dataDokumentu, lang)}`}</p>
     </div>
@@ -18,6 +21,7 @@ const t = T[lang];
       {c.kontekst && <section class="karta"><h2>{t.kontekst}</h2><p>{c.kontekst}</p></section>}
       {c.komentarz && <section class="karta refleksja"><h2>{t.komentarz}</h2><p>{c.komentarz}</p></section>}
     </div>
+    {linkiTematow.length > 0 && <nav class="tematy-mysli" aria-label={t.tematyMysli} data-pagefind-ignore>{linkiTematow.map(x => <a href={x.href}>#{x.n}</a>)}</nav>}
     <Udostepnij c={c} lang={lang} />
     {c.link && <a class="do-dokumentu" href={c.link} rel="noopener">{t.czytaj}</a>}
     <slot />

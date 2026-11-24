@@ -1,0 +1,9 @@
+---
+import Temat from '../../../components/Temat.astro';
+import { tematy } from '../../../lib/seo.js';
+export function getStaticPaths() {
+  return tematy('pl').map(temat => ({ params: { slug: temat.slug }, props: { temat } }));
+}
+const { temat } = Astro.props;
+---
+<Temat lang="pl" temat={temat} />

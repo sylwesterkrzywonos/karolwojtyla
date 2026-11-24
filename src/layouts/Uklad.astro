@@ -5,17 +5,22 @@ import '@fontsource/manrope/600.css';
 import '@fontsource/manrope/700.css';
 import '../styles.css';
 import { T } from '../lib/teksty.js';
-const { lang = 'pl', tytul, opis, inny = lang === 'pl' ? '/en/' : '/pl/' } = Astro.props;
+import { ldWitryna } from '../lib/seo.js';
+// tytulPelny – gotowy <title> bez dopisku marki; para=false – strona nie ma odpowiednika w drugim języku (bez hreflang);
+// noindex – strony techniczne; ld – dodatkowe obiekty schema.org; ogObraz, ogTyp, opublikowano – dla podglądu przy udostępnianiu.
+const { lang = 'pl', tytul, tytulPelny, opis, inny = lang === 'pl' ? '/en/' : '/pl/', para = true, noindex = false,
+  ld = [], ogObraz = '/og.png', ogTyp = 'website', opublikowano } = Astro.props;
 const t = T[lang];
 const p = `/${lang}/`;
 const pod = lang === 'pl'
-  ? { archiwum: 'archiwum/', szukaj: 'szukaj/', o: 'o-projekcie/', zrodla: 'zrodla/', pryw: 'prywatnosc/' }
-  : { archiwum: 'archive/', szukaj: 'search/', o: 'about/', zrodla: 'sources/', pryw: 'privacy/' };
+  ? { archiwum: 'archiwum/', tematy: 'tematy/', szukaj: 'szukaj/', o: 'o-projekcie/', zrodla: 'zrodla/', pryw: 'prywatnosc/' }
+  : { archiwum: 'archive/', tematy: 'topics/', szukaj: 'search/', o: 'about/', zrodla: 'sources/', pryw: 'privacy/' };
 const innyLang = lang === 'pl' ? 'en' : 'pl';
 const kanon = new URL(Astro.url.pathname, Astro.site).href;
 const opisStrony = opis || t.opis;
-const pelnyTytul = tytul ? `${tytul} – ${t.nazwa}` : t.nazwa;
-const og = new URL('/og.png', Astro.site).href;
+const pelnyTytul = tytulPelny || (tytul ? `${tytul} – ${t.nazwa}` : t.tytulGlowny);
+const og = new URL(ogObraz, Astro.site).href;
+const dane = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ldWitryna(lang, t.nazwa, t.opis), ...ld] }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -26,20 +31,27 @@ const og = new URL('/og.png', Astro.site).href;
   <meta name="theme-color" content="#ffd23f" />
   <title>{pelnyTytul}</title>
   <meta name="description" content={opisStrony} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
   <link rel="canonical" href={kanon} />
-  <link rel="alternate" hreflang={lang} href={kanon} />
-  <link rel="alternate" hreflang={innyLang} href={new URL(inny, Astro.site).href} />
-  <link rel="alternate" hreflang="x-default" href={new URL('/pl/', Astro.site).href} />
+  {para && !noindex && <>
+    <link rel="alternate" hreflang={lang} href={kanon} />
+    <link rel="alternate" hreflang={innyLang} href={new URL(inny, Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(lang === 'pl' ? kanon : inny, Astro.site).href} />
+  </>}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogTyp} />
   <meta property="og:site_name" content={t.nazwa} />
   <meta property="og:title" content={pelnyTytul} />
   <meta property="og:description" content={opisStrony} />
   <meta property="og:url" content={kanon} />
   <meta property="og:image" content={og} />
   <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_GB'} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  {opublikowano && <meta property="article:published_time" content={opublikowano} />}
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={dane} />
 </head>
 <body>
   <div class="gora">
@@ -47,6 +59,7 @@ const og = new URL('/og.png', Astro.site).href;
       <a class="marka" href={p}><i aria-hidden="true"></i>{t.nazwa}</a>
       <nav class="menu">
         <a href={p + pod.archiwum}>{t.archiwum}</a>
+        <a href={p + pod.tematy}>{t.tematy}</a>
         <a href={p + pod.szukaj}>{t.szukaj}</a>
         <a class="jezyk" href={inny} hreflang={innyLang} lang={innyLang}>{innyLang.toUpperCase()}</a>
       </nav>

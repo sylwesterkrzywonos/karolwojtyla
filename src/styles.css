@@ -87,3 +87,11 @@ h1 { font-family: var(--display); font-weight: 600; font-size: 2.6rem; line-heig
 .ud-przyciski a, .ud-przyciski button { font: 600 .9rem var(--sans); padding: .55rem 1rem; border-radius: 999px; border: 1.5px solid var(--linia); background: var(--tlo); color: var(--atrament); text-decoration: none; cursor: pointer; }
 .ud-przyciski a:hover, .ud-przyciski button:hover { border-color: var(--atrament); }
 .ud-przyciski .ud-natywne { background: var(--zolty); border-color: var(--zolty); color: #14213d; }
+
+h1.data { font-family: var(--sans); line-height: 1.4; }
+.tematy-mysli { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; }
+.tematy-mysli a, .chmura a { font-weight: 600; font-size: .9rem; text-decoration: none; background: var(--tlo-2); color: var(--atrament); padding: .4rem .9rem; border-radius: 999px; }
+.tematy-mysli a:hover, .chmura a:hover { outline: 2px solid var(--zolty); }
+.chmura { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; list-style: none; }
+.chmura small { color: var(--szary); margin-left: .3rem; }
+.wstep { color: var(--szary); margin: -.5rem 0 1.5rem; }

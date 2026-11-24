@@ -1,0 +1,18 @@
+---
+// Indeks tematów (PL /pl/tematy/, EN /en/topics/).
+import Uklad from '../layouts/Uklad.astro';
+import { T } from '../lib/teksty.js';
+import { tematy, sciezkaTematow } from '../lib/seo.js';
+const { lang } = Astro.props;
+const t = T[lang];
+const lista = tematy(lang);
+---
+<Uklad lang={lang} tytul={t.tematy} opis={t.tematyOpis} inny={sciezkaTematow(lang === 'pl' ? 'en' : 'pl')} noindex={lista.length === 0}>
+  <div class="kolumna" data-pagefind-ignore="all">
+    <h1>{t.tematy}</h1>
+    <p class="wstep">{t.tematyOpis}</p>
+    {lista.length
+      ? <ul class="chmura">{lista.map(x => <li><a href={`${sciezkaTematow(lang)}${x.slug}/`}>{x.nazwa}<small>{x.cytaty.length}</small></a></li>)}</ul>
+      : <p>{t.tematyBrak}</p>}
+  </div>
+</Uklad>

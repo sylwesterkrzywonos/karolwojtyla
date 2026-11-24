@@ -1,6 +1,11 @@
 export const T = {
   pl: {
     nazwa: 'Myśl dnia – Karol Wojtyła', opis: 'Codziennie jedna krótka myśl św. Jana Pawła II z kontekstem, komentarzem i źródłem z vatican.va.', marka1: 'Myśl dnia', marka2: 'Karol Wojtyła',
+    tytulGlowny: 'Myśl dnia – Karol Wojtyła | Cytaty św. Jana Pawła II na każdy dzień',
+    h1: 'myśl dnia św. Jana Pawła II', jp2: 'św. Jan Paweł II',
+    tematy: 'Tematy', tematyOpis: 'Myśli św. Jana Pawła II pogrupowane według tematów: nadzieja, miłość, pokój, rodzina i inne.',
+    tematyBrak: 'Pierwsze tematy pojawią się, gdy opublikujemy więcej myśli.', tematyMysli: 'Tematy tej myśli',
+    tematTytul: n => `${n[0].toUpperCase() + n.slice(1)} – cytaty św. Jana Pawła II`, tematWstep: (n, k) => `${k} myśli św. Jana Pawła II na temat: ${n}. Każda z kontekstem, krótkim komentarzem i źródłem z vatican.va.`,
     archiwum: 'Archiwum', szukaj: 'Szukaj', oProjekcie: 'O projekcie',
     zrodla: 'Źródła i prawa autorskie', prywatnosc: 'Prywatność',
     kontekst: 'Kontekst', komentarz: 'Do przemyślenia', nr: 'nr',
@@ -10,6 +15,11 @@ export const T = {
   },
   en: {
     nazwa: 'Thought of the Day – Karol Wojtyła', opis: 'One short thought of St John Paul II each day, with context, a reflection and the source on vatican.va.', marka1: 'Thought of the Day', marka2: 'Karol Wojtyła',
+    tytulGlowny: 'Thought of the Day – Karol Wojtyła | Daily quotes from St John Paul II',
+    h1: "St John Paul II's thought of the day", jp2: 'St John Paul II',
+    tematy: 'Topics', tematyOpis: 'Thoughts of St John Paul II grouped by topic: hope, love, peace, family and more.',
+    tematyBrak: 'The first topics will appear as more thoughts are published.', tematyMysli: 'Topics of this thought',
+    tematTytul: n => `${n[0].toUpperCase() + n.slice(1)} – quotes from St John Paul II`, tematWstep: (n, k) => `${k} thoughts of St John Paul II on ${n}. Each with context, a short reflection and the source on vatican.va.`,
     archiwum: 'Archive', szukaj: 'Search', oProjekcie: 'About',
     zrodla: 'Sources and copyright', prywatnosc: 'Privacy',
     kontekst: 'Context', komentarz: 'To reflect on', nr: 'no.',

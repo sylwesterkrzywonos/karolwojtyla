@@ -11,9 +11,12 @@
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource/manrope": "^5.3.0",
-    "astro": "^7.4.13"
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.4.13",
+    "satori": "^0.63.2"
   },
   "devDependencies": {
+    "@fontsource/fraunces": "^5.3.0",
     "pagefind": "^1.6.0"
   }
 }

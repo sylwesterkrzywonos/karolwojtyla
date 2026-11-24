@@ -1,13 +1,19 @@
 ---
 import Uklad from '../../../layouts/Uklad.astro';
 import Mysl from '../../../layouts/Mysl.astro';
-import { opublikowane, wDrugimJezyku } from '../../../lib/cytaty.js';
+import { opublikowane, paraMysli } from '../../../lib/cytaty.js';
+import { skroc, ldMysl, sciezkaOg } from '../../../lib/seo.js';
+import { T } from '../../../lib/teksty.js';
 export function getStaticPaths() {
   return opublikowane('en').map(c => ({ params: { id: c.id }, props: { c } }));
 }
 const { c } = Astro.props;
-const inny = wDrugimJezyku(c);
+const t = T['en'];
+const para = paraMysli(c);
+const otw = '“', zam = '”';
+const tytul = `${otw}${skroc(c.cytat, 62)}${zam} – ${t.jp2}`;
+const opis = skroc(`${otw}${c.cytat}${zam} – ${t.jp2}, ${c.dokument}. ${c.komentarz}`, 158);
 ---
-<Uklad lang="en" tytul={`“${c.cytat}”`} opis={`${c.cytat} – ${c.dokument}${c.nr ? ", " + c.nr : ""}. ${c.komentarz}`.slice(0,160)} inny={inny}>
+<Uklad lang="en" tytulPelny={tytul} opis={opis} inny={para || "/pl/"} para={!!para} ogObraz={sciezkaOg(c)} ogTyp="article" opublikowano={c.data} ld={ldMysl(c, "en", tytul, t)}>
   <Mysl c={c} lang="en" />
 </Uklad>

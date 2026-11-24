@@ -1,0 +1,22 @@
+---
+// Strona jednego tematu: lista myśli z linkami do stron myśli.
+import Uklad from '../layouts/Uklad.astro';
+import { T } from '../lib/teksty.js';
+import { dataKrotko } from '../lib/data.js';
+import { ldTemat, sciezkaMysli, sciezkaTematow, skroc } from '../lib/seo.js';
+const { lang, temat } = Astro.props;
+const t = T[lang];
+const tytul = t.tematTytul(temat.nazwa);
+const wstep = t.tematWstep(temat.nazwa, temat.cytaty.length);
+const lista = [...temat.cytaty].reverse();
+---
+<Uklad lang={lang} tytulPelny={tytul} opis={skroc(`${wstep} ${lista[0].cytat}`, 158)} para={false} ld={ldTemat(lang, temat, tytul, t)}>
+  <div class="kolumna" data-pagefind-ignore="all">
+    <p><a href={sciezkaTematow(lang)}>← {t.tematy}</a></p>
+    <h1>{tytul}</h1>
+    <p class="wstep">{wstep}</p>
+    <ul class="lista">
+      {lista.map(c => <li><a href={sciezkaMysli(c)}><span class="l-cytat">{lang === 'pl' ? `„${c.cytat}”` : `“${c.cytat}”`}</span><span class="l-data">{c.dokument}{c.nr && `, ${t.nr} ${c.nr}`} · {dataKrotko(c.data, lang)}</span></a></li>)}
+    </ul>
+  </div>
+</Uklad>
