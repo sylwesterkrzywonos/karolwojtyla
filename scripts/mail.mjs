@@ -4,7 +4,7 @@
 import fs from 'fs';
 
 const SITE = 'https://karolwojtyla.pl';
-const KAWA = 'https://buycoffee.to/karolwojtyla'; // do potwierdzenia po założeniu konta
+const KAWA = 'https://buycoffee.to/karolwojtyla';
 
 const KEYS = ['id','data','jezyk','cytat','kontekst','komentarz','dokument','nr','dataDokumentu','link','tematy','status','uwagi'];
 export function parseCSV(text) {
