@@ -5,6 +5,7 @@ import fs from 'fs';
 
 const SITE = 'https://karolwojtyla.pl';
 const KAWA = 'https://buycoffee.to/karolwojtyla';
+const PAYPAL = 'https://paypal.me/karolwojtylapl';
 
 const KEYS = ['id','data','jezyk','cytat','kontekst','komentarz','dokument','nr','dataDokumentu','link','tematy','status','uwagi'];
 export function parseCSV(text) {
@@ -29,7 +30,7 @@ const L = {
     nr: 'nr', podziel: 'Podziel się z kimś, komu to doda otuchy:', strona: 'Przeczytaj na stronie',
     dokument: 'Cały dokument na vatican.va', autor: 'św. Jan Paweł II',
     stopka1: 'Myśl dnia – Karol Wojtyła to codzienna, krótka myśl Jana Pawła II z komentarzem.',
-    kawa: 'Postaw kawę i wesprzyj projekt', prawa: 'Teksty Jana Pawła II © Libreria Editrice Vaticana. Cytaty z oficjalnych tłumaczeń na vatican.va.',
+    kawa: 'Postaw kawę i wesprzyj projekt', paypal: 'lub przez PayPal', prawa: 'Teksty Jana Pawła II © Libreria Editrice Vaticana. Cytaty z oficjalnych tłumaczeń na vatican.va.',
     rezygnacja: 'Rezygnacja z maili', sciezka: id => `/pl/mysl/${id}/`, loc: 'pl-PL',
     q: c => `„${c}”`,
   },
@@ -38,7 +39,7 @@ const L = {
     nr: 'no.', podziel: 'Share it with someone who could use some hope:', strona: 'Read on the website',
     dokument: 'Full document on vatican.va', autor: 'St John Paul II',
     stopka1: 'Thought of the Day – Karol Wojtyła: a short daily thought from John Paul II, with a reflection.',
-    kawa: 'Buy us a coffee and support the project', prawa: 'Texts of St John Paul II © Libreria Editrice Vaticana. Quotations from the official translations on vatican.va.',
+    kawa: 'Support the project via PayPal', paypal: 'or buy us a coffee', prawa: 'Texts of St John Paul II © Libreria Editrice Vaticana. Quotations from the official translations on vatican.va.',
     rezygnacja: 'Unsubscribe', sciezka: id => `/en/thought/${id}/`, loc: 'en-GB',
     q: c => `“${c}”`,
   },
@@ -105,7 +106,9 @@ export function mail(c, lang, { stopkaKit = false } = {}) {
 
 <tr><td style="border-top:1px solid #e6e9f0;padding:20px 28px 26px;font-size:12px;line-height:1.6;color:#5b6478;">
   ${t.stopka1}<br>
-  <a href="${KAWA}" style="color:#1f5bd8;font-weight:bold;">${t.kawa}</a><br>
+  ${lang === 'pl'
+    ? `<a href="${KAWA}" style="color:#1f5bd8;font-weight:bold;">${t.kawa}</a> <a href="${PAYPAL}" style="color:#1f5bd8;">${t.paypal}</a><br>`
+    : `<a href="${PAYPAL}" style="color:#1f5bd8;font-weight:bold;">${t.kawa}</a> <a href="${KAWA}" style="color:#1f5bd8;">${t.paypal}</a><br>`}
   ${t.prawa}${stopkaKit ? '' : '<br>'}
   ${stopkaKit ? '' : `<a href="{{ unsubscribe_url }}" style="color:#5b6478;">${t.rezygnacja}</a><br>
   {{ address }}`}
