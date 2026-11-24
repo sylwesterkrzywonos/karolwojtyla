@@ -2,6 +2,7 @@
 // Uruchamiane codziennie przez GitHub Actions (.github/workflows/mail.yml).
 // Wymaga sekretu KIT_API_KEY. Opcjonalnie: KIT_TEMPLATE_ID (szablon typu „Starting point”),
 // MAIL_OD (pierwszy dzień wysyłki), DATA (ręcznie: RRRR-MM-DD), PROBA=1 (tylko podgląd, bez wysyłki).
+// LANG=pl|en. Mail idzie tylko do segmentu danego języka: KIT_SEGMENT_PL / KIT_SEGMENT_EN (ID segmentu w Kit).
 import fs from 'fs';
 import { parseCSV, mail } from './mail.mjs';
 
@@ -9,7 +10,8 @@ const API = 'https://api.kit.com/v4';
 const KEY = process.env.KIT_API_KEY;
 const MAIL_OD = process.env.MAIL_OD || '2027-01-01';
 const GODZINA = 5; // czas polski
-const LANG = 'pl';
+const LANG = (process.env.LANG_MAIL || 'pl').toLowerCase();
+const SEGMENT = process.env[`KIT_SEGMENT_${LANG.toUpperCase()}`];
 
 function jutroWarszawa() {
   const d = new Date(Date.now() + 24 * 3600 * 1000);
@@ -68,6 +70,7 @@ const sendAt = piataWarszawa(data);
 console.log(`${data} | ${m.subject} | wysyłka ${sendAt}`);
 if (process.env.PROBA) { fs.writeFileSync('podglad-maila.html', m.html); console.log('PROBA: zapisano podglad-maila.html, nic nie wysłano.'); process.exit(0); }
 if (!KEY) { console.error('Brak KIT_API_KEY.'); process.exit(1); }
+if (!SEGMENT) { console.error(`Brak KIT_SEGMENT_${LANG.toUpperCase()} – bez segmentu mail poszedłby do wszystkich. Nie wysyłam.`); process.exit(1); }
 const istniejacy = await znajdz(opis);
 if (istniejacy && !process.env.NADPISZ) { console.log('Już zaplanowany – pomijam.'); process.exit(0); }
 
@@ -79,6 +82,7 @@ const body = {
   public: false,
   published_at: sendAt,
   send_at: sendAt,
+  subscriber_filter: [{ all: [{ type: 'segment', ids: [Number(SEGMENT)] }] }],
 };
 if (szablon) body.email_template_id = szablon;
 const res = istniejacy

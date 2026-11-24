@@ -1,31 +1,53 @@
 ---
-// Formularz zapisu do Kit (form 10229174, wersja PL). Działa też bez JS (zwykły POST).
+// Formularz zapisu do Kit: PL – form 10229174, EN – form 10235923. Działa też bez JS (zwykły POST).
+const { lang = 'pl' } = Astro.props;
+const FORMY = { pl: '10229174', en: '10235923' };
+const T = {
+  pl: {
+    h: 'Myśl dnia w Twojej skrzynce',
+    p: 'Codziennie rano jedna krótka myśl z kontekstem i źródłem. Bez reklam.',
+    label: 'Adres e-mail', ph: 'Twój adres e-mail', btn: 'Zapisz się', wait: 'Zapisuję…',
+    info: 'Potwierdzisz zapis w mailu. Wypiszesz się jednym kliknięciem.', priv: 'Prywatność', privUrl: '/pl/prywatnosc/',
+    ok: 'Dziękujemy! Sprawdź skrzynkę i kliknij „Potwierdzam zapis”.',
+    err: 'Nie udało się zapisać. Sprawdź adres i spróbuj jeszcze raz.',
+  },
+  en: {
+    h: 'The thought of the day in your inbox',
+    p: 'One short thought every morning, with context and source. No ads.',
+    label: 'Email address', ph: 'Your email address', btn: 'Subscribe', wait: 'Subscribing…',
+    info: 'You will confirm by email. Unsubscribe with one click.', priv: 'Privacy', privUrl: '/en/privacy/',
+    ok: 'Thank you! Check your inbox and click “Confirm subscription”.',
+    err: 'Subscription failed. Check the address and try again.',
+  },
+};
+const t = T[lang];
 ---
 <section class="zapis" data-pagefind-ignore>
-  <h2>Myśl dnia w Twojej skrzynce</h2>
-  <p>Codziennie rano jedna krótka myśl z kontekstem i źródłem. Bez reklam.</p>
-  <form id="zapis-form" action="https://app.kit.com/forms/10229174/subscriptions" method="post">
-    <label class="sr" for="zapis-email">Adres e-mail</label>
-    <input id="zapis-email" type="email" name="email_address" required placeholder="Twój adres e-mail" autocomplete="email" />
-    <button type="submit">Zapisz się</button>
+  <h2>{t.h}</h2>
+  <p>{t.p}</p>
+  <form id="zapis-form" action={`https://app.kit.com/forms/${FORMY[lang]}/subscriptions`} method="post" data-wait={t.wait} data-btn={t.btn} data-ok={t.ok} data-err={t.err}>
+    <label class="sr" for="zapis-email">{t.label}</label>
+    <input id="zapis-email" type="email" name="email_address" required placeholder={t.ph} autocomplete="email" />
+    <button type="submit">{t.btn}</button>
   </form>
-  <p class="zapis-info" id="zapis-info" role="status">Potwierdzisz zapis w mailu. Wypiszesz się jednym kliknięciem. <a href="/pl/prywatnosc/">Prywatność</a></p>
+  <p class="zapis-info" id="zapis-info" role="status">{t.info} <a href={t.privUrl}>{t.priv}</a></p>
 </section>
 <script is:inline>
 (() => {
   const f = document.getElementById('zapis-form'); const info = document.getElementById('zapis-info');
   if (!f) return;
+  const d = f.dataset;
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Zapisuję…';
+    const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = d.wait;
     try {
       const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
       if (!r.ok) throw new Error();
       f.hidden = true;
-      info.textContent = 'Dziękujemy! Sprawdź skrzynkę i kliknij „Potwierdzam zapis”.';
+      info.textContent = d.ok;
     } catch {
-      btn.disabled = false; btn.textContent = 'Zapisz się';
-      info.textContent = 'Nie udało się zapisać. Sprawdź adres i spróbuj jeszcze raz.';
+      btn.disabled = false; btn.textContent = d.btn;
+      info.textContent = d.err;
     }
   });
 })();

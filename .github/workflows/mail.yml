@@ -16,6 +16,10 @@ on:
 jobs:
   zaplanuj:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [pl, en]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,6 +29,9 @@ jobs:
         env:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
           KIT_TEMPLATE_ID: ${{ vars.KIT_TEMPLATE_ID }}
+          LANG_MAIL: ${{ matrix.lang }}
+          KIT_SEGMENT_PL: ${{ vars.KIT_SEGMENT_PL }}
+          KIT_SEGMENT_EN: ${{ vars.KIT_SEGMENT_EN }}
           DATA: ${{ inputs.data }}
           PROBA: ${{ inputs.proba }}
           NADPISZ: ${{ inputs.nadpisz }}
