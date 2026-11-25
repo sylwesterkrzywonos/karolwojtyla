@@ -5,6 +5,7 @@
 // LANG=pl|en. Mail idzie tylko do segmentu danego języka: KIT_SEGMENT_PL / KIT_SEGMENT_EN (ID segmentu w Kit).
 import fs from 'fs';
 import { parseCSV, mail } from './mail.mjs';
+import { myslNaDzien } from '../src/lib/powtorka.js';
 
 const API = 'https://api.kit.com/v4';
 const KEY = process.env.KIT_API_KEY;
@@ -55,7 +56,8 @@ const data = process.env.DATA || jutroWarszawa();
 if (data < MAIL_OD) { console.log(`Pomijam ${data}: wysyłka startuje ${MAIL_OD}.`); process.exit(0); }
 
 const wszystkie = parseCSV(fs.readFileSync(new URL('../src/data/cytaty.csv', import.meta.url), 'utf8'));
-const c = wszystkie.find(x => x.jezyk === LANG.toUpperCase() && x.data === data && ['zatwierdzony', 'opublikowany'].includes(x.status));
+// Myśl na ten dzień; gdy jej brak – powtórka z archiwum (src/lib/powtorka.js).
+const c = myslNaDzien(wszystkie.filter(x => x.jezyk === LANG.toUpperCase() && ['zatwierdzony', 'opublikowany'].includes(x.status)), data);
 if (!c) { console.log(`Brak myśli ${LANG.toUpperCase()} na ${data} – nic nie wysyłam.`); process.exit(0); }
 
 const szablonId = process.env.KIT_TEMPLATE_ID ? Number(process.env.KIT_TEMPLATE_ID) : null;

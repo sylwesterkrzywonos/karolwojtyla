@@ -19,3 +19,6 @@ jobs:
           git add .ostatni-build
           git commit -m "Myśl dnia: $(date -u +%F)" || exit 0
           git push
+      # Ostrzeżenie, gdy kończą się nowe myśli (nieudany krok = mail od GitHuba). Rebuild już poszedł.
+      - name: Zapas myśli
+        run: node scripts/bufor.mjs

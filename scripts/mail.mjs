@@ -27,7 +27,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const L = {
   pl: {
     marka: 'Myśl dnia – Karol Wojtyła', dzien: 'Myśl na', refleksja: 'Do przemyślenia', kontekst: 'Kontekst',
-    nr: 'nr', podziel: 'Podziel się z kimś, komu to doda otuchy:', strona: 'Przeczytaj na stronie',
+    nr: 'nr', powtorka: 'Z archiwum – pierwsza publikacja:', podziel: 'Podziel się z kimś, komu to doda otuchy:', strona: 'Przeczytaj na stronie',
     dokument: 'Cały dokument na vatican.va', autor: 'św. Jan Paweł II',
     stopka1: 'Myśl dnia – Karol Wojtyła to codzienna, krótka myśl Jana Pawła II z komentarzem.',
     kawa: 'Postaw kawę i wesprzyj projekt', paypal: 'lub przez PayPal', prawa: 'Teksty Jana Pawła II © Libreria Editrice Vaticana. Cytaty z oficjalnych tłumaczeń na vatican.va.',
@@ -36,7 +36,7 @@ const L = {
   },
   en: {
     marka: 'Thought of the Day – Karol Wojtyła', dzien: 'Thought for', refleksja: 'To reflect on', kontekst: 'Context',
-    nr: 'no.', podziel: 'Share it with someone who could use some hope:', strona: 'Read on the website',
+    nr: 'no.', powtorka: 'From the archive – first published:', podziel: 'Share it with someone who could use some hope:', strona: 'Read on the website',
     dokument: 'Full document on vatican.va', autor: 'St John Paul II',
     stopka1: 'Thought of the Day – Karol Wojtyła: a short daily thought from John Paul II, with a reflection.',
     kawa: 'Support the project via PayPal', paypal: 'or buy us a coffee', prawa: 'Texts of St John Paul II © Libreria Editrice Vaticana. Quotations from the official translations on vatican.va.',
@@ -49,6 +49,8 @@ export function mail(c, lang, { stopkaKit = false } = {}) {
   const t = L[lang];
   const d = new Date(c.data + 'T12:00:00Z');
   const dzienTyg = d.toLocaleDateString(t.loc, { weekday: 'long', timeZone: 'UTC' });
+  // „Myśl na środę / sobotę / niedzielę” – biernik w temacie PL.
+  const dzienTem = lang === 'pl' ? dzienTyg.replace(/a$/, 'ę') : dzienTyg;
   const dataTxt = d.toLocaleDateString(t.loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const dataDok = c.dataDokumentu ? new Date(c.dataDokumentu + 'T12:00:00Z').toLocaleDateString(t.loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
   const temat = (c.tematy.split(',')[0] || '').trim();
@@ -58,7 +60,7 @@ export function mail(c, lang, { stopkaKit = false } = {}) {
   const tekstUdost = `${t.q(c.cytat)} – ${t.autor}`;
   const e = encodeURIComponent;
   const zrodlo = `<em>${esc(c.dokument)}</em>${c.nr ? `, ${t.nr} ${esc(c.nr)}` : ''}${dataDok ? `, ${dataDok}` : ''}`;
-  const subject = `${t.dzien} ${dzienTyg}: ${Temat}`;
+  const subject = `${t.dzien} ${dzienTem}: ${Temat}`;
   const preheader = c.komentarz.split(/(?<=[.!?])\s/)[0];
 
   const pill = (href, label) => `<a href="${href}" style="display:inline-block;margin:0 6px 8px 0;padding:8px 14px;border:1px solid #d5dbe6;border-radius:999px;color:#14213d;text-decoration:none;font-size:14px;">${label}</a>`;
@@ -81,7 +83,8 @@ export function mail(c, lang, { stopkaKit = false } = {}) {
 <tr><td style="background:#ffd23f;padding:18px 28px 30px;">
   <div style="font-size:15px;margin-bottom:14px;">${esc(Temat)}</div>
   <div style="font-family:Georgia,'Times New Roman',serif;font-size:27px;line-height:1.3;font-weight:bold;">${esc(t.q(c.cytat))}</div>
-  <div style="font-size:14px;margin-top:16px;">${t.autor}, ${zrodlo}</div>
+  <div style="font-size:14px;margin-top:16px;">${t.autor}, ${zrodlo}</div>${c.powtorka ? `
+  <div style="font-size:12px;margin-top:8px;">${t.powtorka} ${new Date(c.powtorka + 'T12:00:00Z').toLocaleDateString(t.loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</div>` : ''}
 </td></tr>
 
 <tr><td style="padding:26px 28px 6px;">

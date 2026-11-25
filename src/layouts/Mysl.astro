@@ -14,6 +14,7 @@ const linkiTematow = tematyMysli(c).filter(n => istniejace.has(slug(n))).map(n =
       <h1 class="data" data-pagefind-ignore>{dataSlownie(c.data, lang)}<span class="sr"> – {t.h1}</span></h1>
       <blockquote class="cytat"><p>{lang === 'en' ? `“${c.cytat}”` : `„${c.cytat}”`}</p></blockquote>
       <p class="zrodlo-krotkie"><cite>{c.dokument}</cite>{c.nr && `, ${t.nr} ${c.nr}`}{c.dataDokumentu && `, ${dataKrotko(c.dataDokumentu, lang)}`}</p>
+      {c.powtorka && <p class="zrodlo-krotkie powtorka" data-pagefind-ignore>{t.powtorka} <a href={lang === 'pl' ? `/pl/mysl/${c.id}/` : `/en/thought/${c.id}/`}>{dataKrotko(c.powtorka, lang)}</a></p>}
     </div>
   </section>
   <div class="kolumna">

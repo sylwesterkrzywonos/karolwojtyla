@@ -1,4 +1,5 @@
 import csv from '../data/cytaty.csv?raw';
+import { myslNaDzien } from './powtorka.js';
 
 function parseCSV(text) {
   const rows = []; let row = []; let f = ''; let q = false;
@@ -35,12 +36,10 @@ export function wJezyku(lang) {
   return wszystkie().filter(c => c.jezyk === lang.toUpperCase()).sort((a, b) => a.data.localeCompare(b.data));
 }
 
-// Myśl dnia: najnowsza z datą publikacji <= dziś (czas Warszawy). Strona budowana codziennie.
+// Myśl dnia: ta z dzisiejszą datą (czas Warszawy); gdy jej brak – powtórka z archiwum. Strona budowana codziennie.
 export function myslDnia(lang) {
-  const dzis = dzisiaj();
   const lista = wJezyku(lang);
-  const dostepne = lista.filter(c => c.data <= dzis);
-  return dostepne.at(-1) ?? lista[0];
+  return myslNaDzien(lista, dzisiaj()) ?? lista[0];
 }
 
 export function opublikowane(lang) {
