@@ -1,0 +1,11 @@
+name: Test powiadomień
+# Uruchamiany ręcznie. Celowo kończy się błędem, żeby sprawdzić, czy mail od GitHuba dochodzi.
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::Test powiadomień karolwojtyla.pl – ten błąd jest celowy."
+          exit 1
