@@ -1,5 +1,5 @@
 // Wybór myśli na dany dzień – wspólny dla strony (cytaty.js) i maila (scripts/wyslij.mjs).
-// Gdy na datę nie ma myśli, bierzemy powtórkę z archiwum: kolejno od pierwszej, w kółko.
+// Gdy na datę nie ma myśli, bierzemy powtórkę z archiwum: kolejno od pierwszej, w kółko, bez żadnego dopisku.
 // Dzięki temu strona i mail działają cały rok, nawet gdy skończą się nowe myśli.
 const DZIEN = 86400000;
 export const dni = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / DZIEN);
