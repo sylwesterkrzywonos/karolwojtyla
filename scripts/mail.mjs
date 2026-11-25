@@ -1,5 +1,5 @@
 // Buduje HTML codziennego maila z myślą dnia.
-// Użycie: node scripts/mail.mjs 2027-01-01 pl > mail.html
+// Użycie: node scripts/mail.mjs 2026-11-26 pl > mail.html
 // Wynik (temat, zajawka, html) ten sam skrypt odda później do Kit API.
 import fs from 'fs';
 

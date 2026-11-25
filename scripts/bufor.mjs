@@ -4,7 +4,7 @@
 // < 30 dni: ostrzeżenie w poniedziałki; < 7 dni: codziennie; po końcu zapasu: w poniedziałki. Strona i mail działają dalej (powtórki).
 import fs from 'fs';
 import { parseCSV } from './mail.mjs';
-import { dni, ostatniaData } from '../src/lib/powtorka.js';
+import { dni } from '../src/lib/powtorka.js';
 
 const dzis = process.env.DZIS || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
 const poniedzialek = new Date(dzis + 'T12:00:00Z').getUTCDay() === 1;
@@ -13,9 +13,13 @@ const wszystkie = parseCSV(fs.readFileSync(new URL('../src/data/cytaty.csv', imp
 
 let alarm = false;
 for (const lang of ['PL', 'EN']) {
-  const ostatnia = ostatniaData(wszystkie.filter(c => c.jezyk === lang));
+  // Liczy ciągły zapas od dziś: pierwsza data bez nowej myśli kończy zapas (luki w kalendarzu też się liczą).
+  const daty = new Set(wszystkie.filter(c => c.jezyk === lang).map(c => c.data));
+  let d = dzis;
+  while (daty.has(d)) d = new Date(Date.parse(d + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10);
+  const ostatnia = d === dzis ? '' : new Date(Date.parse(d + 'T12:00:00Z') - 86400000).toISOString().slice(0, 10);
   const zostalo = ostatnia ? dni(dzis, ostatnia) : -1;
-  console.log(`${lang}: ostatnia nowa myśl ${ostatnia || 'brak'}, zostało ${zostalo} dni.`);
+  console.log(`${lang}: nowe myśli bez przerwy do ${ostatnia || 'brak'}, zostało ${zostalo} dni.`);
   if ((zostalo >= 0 && zostalo < 7) || (zostalo < 30 && poniedzialek)) {
     alarm = true;
     console.log(`::error::Myśli ${lang} zostało na ${Math.max(zostalo, 0)} dni (do ${ostatnia}). Potem strona i mail pokazują powtórki z archiwum. Dopisz kolejne myśli do src/data/cytaty.csv.`);

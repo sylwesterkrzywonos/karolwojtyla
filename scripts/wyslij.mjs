@@ -9,7 +9,7 @@ import { myslNaDzien } from '../src/lib/powtorka.js';
 
 const API = 'https://api.kit.com/v4';
 const KEY = process.env.KIT_API_KEY;
-const MAIL_OD = process.env.MAIL_OD || '2027-01-01';
+const MAIL_OD = process.env.MAIL_OD || '2026-11-26';
 const GODZINA = 5; // czas polski
 const LANG = (process.env.LANG_MAIL || 'pl').toLowerCase();
 const SEGMENT = process.env[`KIT_SEGMENT_${LANG.toUpperCase()}`];
