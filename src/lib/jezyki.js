@@ -23,12 +23,12 @@ export const JEZYKI = {
     forma: '10235923', segment: '610726', mail: W,
   },
   it: {
-    nazwaJezyka: 'Italiano', loc: 'it-IT', og: 'it_IT', q: ['«', '»'], publiczny: false,
+    nazwaJezyka: 'Italiano', loc: 'it-IT', og: 'it_IT', q: ['«', '»'], publiczny: true,
     s: { mysl: 'pensiero', archiwum: 'archivio', tematy: 'temi', szukaj: 'cerca', o: 'il-progetto', zrodla: 'fonti', prywatnosc: 'privacy', zapisano: 'iscrizione-confermata' },
     forma: '10246356', segment: '611516', mail: W,
   },
   es: {
-    nazwaJezyka: 'Español', loc: 'es-ES', og: 'es_ES', q: ['«', '»'], publiczny: false,
+    nazwaJezyka: 'Español', loc: 'es-ES', og: 'es_ES', q: ['«', '»'], publiczny: true,
     s: { mysl: 'pensamiento', archiwum: 'archivo', tematy: 'temas', szukaj: 'buscar', o: 'el-proyecto', zrodla: 'fuentes', prywatnosc: 'privacidad', zapisano: 'suscripcion-confirmada' },
     forma: '10246386', segment: '611518', mail: BA,
   },
