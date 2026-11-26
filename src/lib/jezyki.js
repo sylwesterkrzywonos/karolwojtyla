@@ -38,7 +38,7 @@ export const JEZYKI = {
     forma: '10246392', segment: '611519', mail: BA,
   },
   fr: {
-    nazwaJezyka: 'Français', loc: 'fr-FR', og: 'fr_FR', q: ['« ', ' »'], publiczny: false,
+    nazwaJezyka: 'Français', loc: 'fr-FR', og: 'fr_FR', q: ['« ', ' »'], publiczny: true,
     s: { mysl: 'pensee', archiwum: 'archives', tematy: 'themes', szukaj: 'recherche', o: 'a-propos', zrodla: 'sources', prywatnosc: 'confidentialite', zapisano: 'inscription-confirmee' },
     forma: '10246397', segment: '611520', mail: W,
   },
