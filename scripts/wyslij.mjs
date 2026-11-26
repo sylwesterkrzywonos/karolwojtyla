@@ -76,6 +76,7 @@ const sendAt = godzinaWysylki(data);
 console.log(`${data} | ${m.subject} | wysyłka ${sendAt}`);
 if (process.env.PROBA) { fs.writeFileSync('podglad-maila.html', m.html); console.log('PROBA: zapisano podglad-maila.html, nic nie wysłano.'); process.exit(0); }
 if (!KEY) { console.error('Brak KIT_API_KEY.'); process.exit(1); }
+if (!JEZYKI[LANG].publiczny) { console.log(`${LANG.toUpperCase()} jeszcze niepubliczny (src/lib/jezyki.js) – nie wysyłam.`); process.exit(0); }
 if (!SEGMENT) { console.log(`::warning::Brak segmentu Kit dla ${LANG.toUpperCase()} (src/lib/jezyki.js) – bez segmentu mail poszedłby do wszystkich. Nie wysyłam.`); process.exit(0); }
 const istniejacy = await znajdz(opis);
 if (istniejacy && !process.env.NADPISZ) { console.log('Już zaplanowany – pomijam.'); process.exit(0); }

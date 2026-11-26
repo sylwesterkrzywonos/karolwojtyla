@@ -25,27 +25,27 @@ export const JEZYKI = {
   it: {
     nazwaJezyka: 'Italiano', loc: 'it-IT', og: 'it_IT', q: ['«', '»'], publiczny: false,
     s: { mysl: 'pensiero', archiwum: 'archivio', tematy: 'temi', szukaj: 'cerca', o: 'il-progetto', zrodla: 'fonti', prywatnosc: 'privacy', zapisano: 'iscrizione-confermata' },
-    forma: null, segment: null, mail: W,
+    forma: '10246356', segment: '611516', mail: W,
   },
   es: {
     nazwaJezyka: 'Español', loc: 'es-ES', og: 'es_ES', q: ['«', '»'], publiczny: false,
     s: { mysl: 'pensamiento', archiwum: 'archivo', tematy: 'temas', szukaj: 'buscar', o: 'el-proyecto', zrodla: 'fuentes', prywatnosc: 'privacidad', zapisano: 'suscripcion-confirmada' },
-    forma: null, segment: null, mail: BA,
+    forma: '10246386', segment: '611518', mail: BA,
   },
   pt: {
     nazwaJezyka: 'Português', loc: 'pt-BR', og: 'pt_BR', q: ['“', '”'], publiczny: false,
     s: { mysl: 'pensamento', archiwum: 'arquivo', tematy: 'temas', szukaj: 'buscar', o: 'o-projeto', zrodla: 'fontes', prywatnosc: 'privacidade', zapisano: 'inscricao-confirmada' },
-    forma: null, segment: null, mail: BA,
+    forma: '10246392', segment: '611519', mail: BA,
   },
   fr: {
     nazwaJezyka: 'Français', loc: 'fr-FR', og: 'fr_FR', q: ['« ', ' »'], publiczny: false,
     s: { mysl: 'pensee', archiwum: 'archives', tematy: 'themes', szukaj: 'recherche', o: 'a-propos', zrodla: 'sources', prywatnosc: 'confidentialite', zapisano: 'inscription-confirmee' },
-    forma: null, segment: null, mail: W,
+    forma: '10246397', segment: '611520', mail: W,
   },
   de: {
     nazwaJezyka: 'Deutsch', loc: 'de-DE', og: 'de_DE', q: ['„', '“'], publiczny: false,
     s: { mysl: 'gedanke', archiwum: 'archiv', tematy: 'themen', szukaj: 'suche', o: 'ueber-das-projekt', zrodla: 'quellen', prywatnosc: 'datenschutz', zapisano: 'angemeldet' },
-    forma: null, segment: null, mail: W,
+    forma: '10246403', segment: '611522', mail: W,
   },
 };
 
