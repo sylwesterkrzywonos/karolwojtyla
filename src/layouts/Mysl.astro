@@ -3,6 +3,7 @@ import { T } from '../lib/teksty.js';
 import { dataSlownie, dataKrotko } from '../lib/data.js';
 import Udostepnij from '../components/Udostepnij.astro';
 import { tematy, tematyMysli, slug, sciezkaTematow } from '../lib/seo.js';
+import { cytuj } from '../lib/jezyki.js';
 const { c, lang } = Astro.props;
 const t = T[lang];
 const istniejace = new Set(tematy(lang).map(x => x.slug));
@@ -12,7 +13,7 @@ const linkiTematow = tematyMysli(c).filter(n => istniejace.has(slug(n))).map(n =
   <section class="hero">
     <div class="kolumna">
       <h1 class="data" data-pagefind-ignore>{dataSlownie(c.data, lang)}<span class="sr"> – {t.h1}</span></h1>
-      <blockquote class="cytat"><p>{lang === 'en' ? `“${c.cytat}”` : `„${c.cytat}”`}</p></blockquote>
+      <blockquote class="cytat"><p>{cytuj(lang, c.cytat)}</p></blockquote>
       <p class="zrodlo-krotkie"><cite>{c.dokument}</cite>{c.nr && `, ${t.nr} ${c.nr}`}{c.dataDokumentu && `, ${dataKrotko(c.dataDokumentu, lang)}`}</p>
     </div>
   </section>

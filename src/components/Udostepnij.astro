@@ -1,12 +1,12 @@
 ---
+import { T } from '../lib/teksty.js';
+import { cytuj } from '../lib/jezyki.js';
+import { sciezkaMysli } from '../lib/cytaty.js';
 const { c, lang } = Astro.props;
-const sciezka = lang === 'pl' ? `/pl/mysl/${c.id}/` : `/en/thought/${c.id}/`;
-const url = new URL(sciezka, Astro.site).href;
-const tekst = lang === 'pl' ? `„${c.cytat}” – św. Jan Paweł II` : `“${c.cytat}” – St John Paul II`;
+const url = new URL(sciezkaMysli(c), Astro.site).href;
+const L = T[lang].ud;
+const tekst = `${cytuj(lang, c.cytat)} – ${T[lang].jp2}`;
 const e = encodeURIComponent;
-const L = lang === 'pl'
-  ? { tytul: 'Podziel się tą myślą', udostepnij: 'Udostępnij', kopiuj: 'Kopiuj link', skopiowano: 'Skopiowano!' }
-  : { tytul: 'Share this thought', udostepnij: 'Share', kopiuj: 'Copy link', skopiowano: 'Copied!' };
 ---
 <section class="udostepnij" data-pagefind-ignore>
   <h2>{L.tytul}</h2>
@@ -15,7 +15,7 @@ const L = lang === 'pl'
     <a href={`https://wa.me/?text=${e(tekst + ' ' + url)}`} target="_blank" rel="noopener">WhatsApp</a>
     <a href={`https://www.facebook.com/sharer/sharer.php?u=${e(url)}`} target="_blank" rel="noopener">Facebook</a>
     <a href={`https://x.com/intent/post?text=${e(tekst)}&url=${e(url)}`} target="_blank" rel="noopener">X</a>
-    <a href={`mailto:?subject=${e(lang === 'pl' ? 'Myśl dnia' : 'Thought of the day')}&body=${e(tekst + '\n\n' + url)}`}>E-mail</a>
+    <a href={`mailto:?subject=${e(L.temat)}&body=${e(tekst + '\n\n' + url)}`}>E-mail</a>
     <button type="button" class="ud-kopiuj" data-url={url} data-ok={L.skopiowano}>{L.kopiuj}</button>
   </div>
 </section>

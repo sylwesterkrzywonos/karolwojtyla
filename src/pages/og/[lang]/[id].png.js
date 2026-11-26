@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
-import { opublikowane } from '../../../lib/cytaty.js';
+import { opublikowane, jezykiStrony } from '../../../lib/cytaty.js';
+import { cytuj } from '../../../lib/jezyki.js';
 import { T } from '../../../lib/teksty.js';
 import { skroc } from '../../../lib/seo.js';
 
@@ -21,7 +22,7 @@ function fonty() {
 }
 
 export function getStaticPaths() {
-  return ['pl', 'en'].flatMap(lang => opublikowane(lang).map(c => ({ params: { lang, id: c.id }, props: { c, lang } })));
+  return jezykiStrony().flatMap(lang => opublikowane(lang).map(c => ({ params: { lang, id: c.id }, props: { c, lang } })));
 }
 
 const h = (type, style, children) => ({ type, props: { style, children } });
@@ -31,7 +32,7 @@ export async function GET({ props: { c, lang } }) {
   const cytat = skroc(c.cytat, 260);
   const n = cytat.length;
   const rozmiar = n <= 80 ? 66 : n <= 140 ? 56 : n <= 200 ? 46 : 40;
-  const tekst = lang === 'pl' ? `„${cytat}”` : `“${cytat}”`;
+  const tekst = cytuj(lang, cytat);
   const tree = h('div', { width: 1200, height: 630, display: 'flex', background: '#ffd23f', color: '#14213d', fontFamily: 'Manrope, ManropeExt' }, [h('div', { width: 1040, height: 510, margin: '60px 80px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }, [
     h('div', { display: 'flex', alignItems: 'center', fontSize: 28, fontWeight: 700 }, [
       h('div', { width: 22, height: 22, borderRadius: 11, background: '#14213d', marginRight: 16 }, []),

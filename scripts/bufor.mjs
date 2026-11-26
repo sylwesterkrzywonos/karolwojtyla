@@ -1,10 +1,11 @@
-// Sprawdza, na ile dni do przodu są nowe myśli (PL i EN).
+// Sprawdza, na ile dni do przodu są nowe myśli (języki publiczne z src/lib/jezyki.js).
 // Uruchamiane codziennie po rebuildzie (.github/workflows/codzienna-mysl.yml).
 // Ostrzeżenie = nieudany przebieg w GitHub Actions → GitHub wysyła mail do właściciela repo.
 // < 30 dni: ostrzeżenie w poniedziałki; < 7 dni: codziennie; po końcu zapasu: w poniedziałki. Strona i mail działają dalej (powtórki).
 import fs from 'fs';
 import { parseCSV } from './mail.mjs';
 import { dni } from '../src/lib/powtorka.js';
+import { KOLEJNOSC, JEZYKI } from '../src/lib/jezyki.js';
 
 const dzis = process.env.DZIS || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
 const poniedzialek = new Date(dzis + 'T12:00:00Z').getUTCDay() === 1;
@@ -12,7 +13,7 @@ const wszystkie = parseCSV(fs.readFileSync(new URL('../src/data/cytaty.csv', imp
   .filter(c => ['zatwierdzony', 'opublikowany'].includes(c.status));
 
 let alarm = false;
-for (const lang of ['PL', 'EN']) {
+for (const lang of KOLEJNOSC.filter(l => JEZYKI[l].publiczny).map(l => l.toUpperCase())) {
   // Liczy ciągły zapas od dziś: pierwsza data bez nowej myśli kończy zapas (luki w kalendarzu też się liczą).
   const daty = new Set(wszystkie.filter(c => c.jezyk === lang).map(c => c.data));
   let d = dzis;

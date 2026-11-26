@@ -1,11 +1,12 @@
 // Wspólne funkcje SEO: ścieżki, skracanie tekstów, tematy, dane strukturalne (schema.org).
-import { opublikowane } from './cytaty.js';
+import { opublikowane, sciezkaMysli } from './cytaty.js';
+import { JEZYKI, sciezka } from './jezyki.js';
+export { sciezkaMysli };
 
 export const SITE = 'https://karolwojtyla.pl';
 export const MIN_TEMAT = 3; // strona tematu powstaje dopiero od 3 opublikowanych myśli
 
-export const sciezkaMysli = c => c.jezyk === 'PL' ? `/pl/mysl/${c.id}/` : `/en/thought/${c.id}/`;
-export const sciezkaTematow = lang => lang === 'pl' ? '/pl/tematy/' : '/en/topics/';
+export const sciezkaTematow = lang => sciezka(lang, 'tematy');
 export const sciezkaOg = c => `/og/${c.jezyk.toLowerCase()}/${c.id}.png`;
 
 // Skraca tekst do n znaków na granicy słowa.
@@ -16,9 +17,9 @@ export function skroc(s, n) {
   return cut.slice(0, cut.lastIndexOf(' ') > n * 0.6 ? cut.lastIndexOf(' ') : cut.length).replace(/[\s,;:.–-]+$/, '') + '…';
 }
 
-const ZNAKI = { ą: 'a', ć: 'c', ę: 'e', ł: 'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z' };
+const ZNAKI = { ą: 'a', ć: 'c', ę: 'e', ł: 'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z', ß: 'ss', œ: 'oe', æ: 'ae' };
 export function slug(s) {
-  return s.toLowerCase().replace(/[ąćęłńóśźż]/g, z => ZNAKI[z]).normalize('NFD').replace(/[̀-ͯ]/g, '')
+  return s.toLowerCase().replace(/[ąćęłńóśźżßœæ]/g, z => ZNAKI[z]).normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
@@ -41,8 +42,13 @@ export function tematy(lang) {
 const JP2 = {
   pl: { '@type': 'Person', name: 'św. Jan Paweł II', alternateName: 'Karol Wojtyła', sameAs: ['https://www.wikidata.org/wiki/Q989', 'https://pl.wikipedia.org/wiki/Jan_Pawe%C5%82_II'] },
   en: { '@type': 'Person', name: 'Pope St John Paul II', alternateName: 'Karol Wojtyła', sameAs: ['https://www.wikidata.org/wiki/Q989', 'https://en.wikipedia.org/wiki/Pope_John_Paul_II'] },
+  it: { '@type': 'Person', name: 'San Giovanni Paolo II', alternateName: 'Karol Wojtyła', sameAs: ['https://www.wikidata.org/wiki/Q989', 'https://it.wikipedia.org/wiki/Papa_Giovanni_Paolo_II'] },
+  es: { '@type': 'Person', name: 'San Juan Pablo II', alternateName: 'Karol Wojtyła', sameAs: ['https://www.wikidata.org/wiki/Q989', 'https://es.wikipedia.org/wiki/Juan_Pablo_II'] },
+  pt: { '@type': 'Person', name: 'São João Paulo II', alternateName: 'Karol Wojtyła', sameAs: ['https://www.wikidata.org/wiki/Q989', 'https://pt.wikipedia.org/wiki/Papa_Jo%C3%A3o_Paulo_II'] },
+  fr: { '@type': 'Person', name: 'Saint Jean-Paul II', alternateName: 'Karol Wojtyła', sameAs: ['https://www.wikidata.org/wiki/Q989', 'https://fr.wikipedia.org/wiki/Jean-Paul_II'] },
+  de: { '@type': 'Person', name: 'Heiliger Johannes Paul II.', alternateName: 'Karol Wojtyła', sameAs: ['https://www.wikidata.org/wiki/Q989', 'https://de.wikipedia.org/wiki/Johannes_Paul_II.'] },
 };
-const LOC = { pl: 'pl-PL', en: 'en-GB' };
+const LOC = Object.fromEntries(Object.entries(JEZYKI).map(([l, j]) => [l, j.loc]));
 const abs = p => new URL(p, SITE).href;
 
 export function ldWitryna(lang, nazwa, opis) {
@@ -61,7 +67,7 @@ function okruszki(id, elementy) {
 
 export function ldMysl(c, lang, tytul, T) {
   const url = abs(sciezkaMysli(c));
-  const arch = lang === 'pl' ? '/pl/archiwum/' : '/en/archive/';
+  const arch = sciezka(lang, 'archiwum');
   return [
     {
       '@type': 'WebPage', '@id': url, url, name: tytul, inLanguage: LOC[lang], datePublished: c.data,

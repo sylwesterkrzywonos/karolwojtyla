@@ -6,16 +6,20 @@ import '@fontsource/manrope/700.css';
 import '../styles.css';
 import { T } from '../lib/teksty.js';
 import { ldWitryna } from '../lib/seo.js';
-// tytulPelny – gotowy <title> bez dopisku marki; para=false – strona nie ma odpowiednika w drugim języku (bez hreflang);
+import { JEZYKI, KOLEJNOSC, sciezka } from '../lib/jezyki.js';
+import { jezykiStrony } from '../lib/cytaty.js';
+// tytulPelny – gotowy <title> bez dopisku marki.
+// strona – klucz strony z src/lib/jezyki.js ('' = główna): odpowiedniki we wszystkich językach liczą się same.
+// alt – odpowiedniki podane ręcznie { pl: '/pl/…', en: '/en/…' } (strony myśli); para=false – bez hreflang (tematy).
 // noindex – strony techniczne; ld – dodatkowe obiekty schema.org; ogObraz, ogTyp, opublikowano – dla podglądu przy udostępnianiu.
-const { lang = 'pl', tytul, tytulPelny, opis, inny = lang === 'pl' ? '/en/' : '/pl/', para = true, noindex = false,
+const { lang = 'pl', tytul, tytulPelny, opis, strona, alt: altProp, para = true, noindex = false,
   ld = [], ogObraz = '/og.png', ogTyp = 'website', opublikowano } = Astro.props;
 const t = T[lang];
-const p = `/${lang}/`;
-const pod = lang === 'pl'
-  ? { archiwum: 'archiwum/', tematy: 'tematy/', szukaj: 'szukaj/', o: 'o-projekcie/', zrodla: 'zrodla/', pryw: 'prywatnosc/' }
-  : { archiwum: 'archive/', tematy: 'topics/', szukaj: 'search/', o: 'about/', zrodla: 'sources/', pryw: 'privacy/' };
-const innyLang = lang === 'pl' ? 'en' : 'pl';
+const jezyki = jezykiStrony();
+const alt = altProp ?? (strona !== undefined ? Object.fromEntries(jezyki.map(l => [l, sciezka(l, strona)])) : { [lang]: Astro.url.pathname });
+const inne = jezyki.filter(l => l !== lang);
+const doJezyka = l => alt[l] || sciezka(l);
+const hreflangi = KOLEJNOSC.filter(l => alt[l] && jezyki.includes(l));
 const kanon = new URL(Astro.url.pathname, Astro.site).href;
 const opisStrony = opis || t.opis;
 const pelnyTytul = tytulPelny || (tytul ? `${tytul} – ${t.nazwa}` : t.tytulGlowny);
@@ -33,10 +37,9 @@ const dane = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ldWit
   <meta name="description" content={opisStrony} />
   {noindex && <meta name="robots" content="noindex, follow" />}
   <link rel="canonical" href={kanon} />
-  {para && !noindex && <>
-    <link rel="alternate" hreflang={lang} href={kanon} />
-    <link rel="alternate" hreflang={innyLang} href={new URL(inny, Astro.site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(lang === 'pl' ? kanon : inny, Astro.site).href} />
+  {para && !noindex && hreflangi.length > 1 && <>
+    {hreflangi.map(l => <link rel="alternate" hreflang={l} href={new URL(alt[l], Astro.site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(alt.pl || alt.en || alt[lang], Astro.site).href} />
   </>}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
@@ -46,7 +49,7 @@ const dane = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ldWit
   <meta property="og:description" content={opisStrony} />
   <meta property="og:url" content={kanon} />
   <meta property="og:image" content={og} />
-  <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_GB'} />
+  <meta property="og:locale" content={JEZYKI[lang].og} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   {opublikowano && <meta property="article:published_time" content={opublikowano} />}
@@ -56,24 +59,26 @@ const dane = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ldWit
 <body>
   <div class="gora">
     <header class="kolumna naglowek">
-      <a class="marka" href={p}><i aria-hidden="true"></i>{t.nazwa}</a>
+      <a class="marka" href={sciezka(lang)}><i aria-hidden="true"></i>{t.nazwa}</a>
       <nav class="menu">
-        <a href={p + pod.archiwum}>{t.archiwum}</a>
-        <a href={p + pod.tematy}>{t.tematy}</a>
-        <a href={p + pod.szukaj}>{t.szukaj}</a>
-        <a class="jezyk" href={inny} hreflang={innyLang} lang={innyLang}>{innyLang.toUpperCase()}</a>
+        <a href={sciezka(lang, 'archiwum')}>{t.archiwum}</a>
+        <a href={sciezka(lang, 'tematy')}>{t.tematy}</a>
+        <a href={sciezka(lang, 'szukaj')}>{t.szukaj}</a>
+        {inne.length === 1 && <a class="jezyk" href={doJezyka(inne[0])} hreflang={inne[0]} lang={inne[0]}>{inne[0].toUpperCase()}</a>}
+        {inne.length > 1 && <details class="jezyki">
+          <summary aria-label={t.jezyk}>{lang.toUpperCase()}</summary>
+          <ul>{inne.map(l => <li><a href={doJezyka(l)} hreflang={l} lang={l}><b>{l.toUpperCase()}</b> {JEZYKI[l].nazwaJezyka}</a></li>)}</ul>
+        </details>}
       </nav>
     </header>
   </div>
   <main data-pagefind-body><slot /></main>
   <footer class="kolumna stopka">
     <nav>
-      <a href={p + pod.o}>{t.oProjekcie}</a>
-      <a href={p + pod.zrodla}>{t.zrodla}</a>
-      <a href={p + pod.pryw}>{t.prywatnosc}</a>
-      {lang === 'pl'
-        ? <><a href="https://buycoffee.to/karolwojtyla" rel="noopener">Postaw kawę</a><a href="https://paypal.me/karolwojtylapl" rel="noopener">PayPal</a></>
-        : <><a href="https://paypal.me/karolwojtylapl" rel="noopener">Support via PayPal</a><a href="https://buycoffee.to/karolwojtyla" rel="noopener">Buy us a coffee</a></>}
+      <a href={sciezka(lang, 'o')}>{t.oProjekcie}</a>
+      <a href={sciezka(lang, 'zrodla')}>{t.zrodla}</a>
+      <a href={sciezka(lang, 'prywatnosc')}>{t.prywatnosc}</a>
+      {t.stopka.map(([n, u]) => <a href={u} rel="noopener">{n}</a>)}
     </nav>
     <p>{t.prawa}</p>
   </footer>

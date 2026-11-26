@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 const t = T[lang];
 const lista = tematy(lang);
 ---
-<Uklad lang={lang} tytul={t.tematy} opis={t.tematyOpis} inny={sciezkaTematow(lang === 'pl' ? 'en' : 'pl')} noindex={lista.length === 0}>
+<Uklad lang={lang} tytul={t.tematy} opis={t.tematyOpis} strona="tematy" noindex={lista.length === 0}>
   <div class="kolumna" data-pagefind-ignore="all">
     <h1>{t.tematy}</h1>
     <p class="wstep">{t.tematyOpis}</p>

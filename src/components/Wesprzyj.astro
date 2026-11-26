@@ -1,9 +1,8 @@
 ---
-// Przyciski darowizn (strona O projekcie). Linki jak w stopce.
+// Przyciski darowizn (strona O projekcie). Linki jak w stopce; napisy w src/lib/teksty.js.
+import { T } from '../lib/teksty.js';
 const { lang = 'pl' } = Astro.props;
-const L = lang === 'pl'
-  ? { h: 'Wesprzyj projekt', p: 'Strona i mail są bezpłatne i bez reklam. Jeśli myśli dnia są dla Ciebie ważne, możesz pomóc pokryć koszty i czas pracy.', a: ['Postaw kawę (BLIK, karta)', 'https://buycoffee.to/karolwojtyla'], b: ['PayPal', 'https://paypal.me/karolwojtylapl'] }
-  : { h: 'Support the project', p: 'The website and email are free and ad-free. If the daily thoughts matter to you, you can help cover the costs and the time it takes.', a: ['Support via PayPal', 'https://paypal.me/karolwojtylapl'], b: ['Buy us a coffee', 'https://buycoffee.to/karolwojtyla'] };
+const L = T[lang].wesprzyj;
 ---
 <section class="wesprzyj" data-pagefind-ignore>
   <h2>{L.h}</h2>

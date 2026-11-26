@@ -1,30 +1,34 @@
-// Planuje w Kit jutrzejszy mail z myślą dnia na 5:00 czasu polskiego.
+// Planuje w Kit jutrzejszy mail z myślą dnia na 5:00 czasu lokalnego języka
+// (PL, EN, IT, FR, DE – Warszawa; ES, PT – Buenos Aires / São Paulo; src/lib/jezyki.js).
 // Uruchamiane codziennie przez GitHub Actions (.github/workflows/mail.yml).
 // Wymaga sekretu KIT_API_KEY. Opcjonalnie: KIT_TEMPLATE_ID (szablon typu „Starting point”),
 // MAIL_OD (pierwszy dzień wysyłki), DATA (ręcznie: RRRR-MM-DD), PROBA=1 (tylko podgląd, bez wysyłki).
-// LANG=pl|en. Mail idzie tylko do segmentu danego języka: KIT_SEGMENT_PL / KIT_SEGMENT_EN (ID segmentu w Kit).
+// LANG_MAIL=pl|en|it|es|pt|fr|de. Mail idzie tylko do segmentu danego języka: KIT_SEGMENT_XX albo segment z src/lib/jezyki.js.
+// Język bez segmentu – nic nie wysyłamy (bez segmentu mail poszedłby do wszystkich).
 import fs from 'fs';
 import { parseCSV, mail } from './mail.mjs';
 import { myslNaDzien } from '../src/lib/powtorka.js';
+import { JEZYKI } from '../src/lib/jezyki.js';
 
 const API = 'https://api.kit.com/v4';
 const KEY = process.env.KIT_API_KEY;
 const MAIL_OD = process.env.MAIL_OD || '2026-11-26';
-const GODZINA = 5; // czas polski
 const LANG = (process.env.LANG_MAIL || 'pl').toLowerCase();
-const SEGMENT = process.env[`KIT_SEGMENT_${LANG.toUpperCase()}`];
+if (!JEZYKI[LANG]) { console.error('Nieznany język:', LANG); process.exit(1); }
+const { strefa: STREFA, godzina: GODZINA } = JEZYKI[LANG].mail;
+const SEGMENT = process.env[`KIT_SEGMENT_${LANG.toUpperCase()}`] || JEZYKI[LANG].segment;
 
-function jutroWarszawa() {
+function jutro() {
   const d = new Date(Date.now() + 24 * 3600 * 1000);
-  return d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+  return d.toLocaleDateString('sv-SE', { timeZone: STREFA });
 }
 
-// Godzina 5:00 w Warszawie dla danej daty jako ISO UTC (uwzględnia czas letni).
-function piataWarszawa(data) {
-  for (const off of [1, 2]) {
-    const utc = new Date(`${data}T${String(GODZINA - off).padStart(2, '0')}:00:00Z`);
-    const h = Number(utc.toLocaleString('en-GB', { timeZone: 'Europe/Warsaw', hour: '2-digit', hour12: false }));
-    if (h === GODZINA) return utc.toISOString();
+// Godzina wysyłki (np. 5:00) w strefie języka dla danej daty jako ISO UTC (uwzględnia czas letni).
+function godzinaWysylki(data) {
+  for (let off = -14; off <= 14; off++) {
+    const utc = new Date(Date.parse(`${data}T${String(GODZINA).padStart(2, '0')}:00:00Z`) - off * 3600000);
+    const lok = utc.toLocaleString('sv-SE', { timeZone: STREFA, hour12: false });
+    if (lok.startsWith(`${data} ${String(GODZINA).padStart(2, '0')}:00`)) return utc.toISOString();
   }
   throw new Error('Nie umiem policzyć godziny wysyłki dla ' + data);
 }
@@ -52,7 +56,7 @@ async function znajdz(opis) {
   return null;
 }
 
-const data = process.env.DATA || jutroWarszawa();
+const data = process.env.DATA || jutro();
 if (data < MAIL_OD) { console.log(`Pomijam ${data}: wysyłka startuje ${MAIL_OD}.`); process.exit(0); }
 
 const wszystkie = parseCSV(fs.readFileSync(new URL('../src/data/cytaty.csv', import.meta.url), 'utf8'));
@@ -67,12 +71,12 @@ const opis = `mysl-dnia-${LANG}-${data}`;
 const szablon = szablonId;
 // Szablon „Starting point” bierze cały HTML; klasyczny – tylko treść <body>.
 const tresc = szablon ? m.html : m.html.replace(/^[\s\S]*<body[^>]*>/, '').replace(/<\/body>[\s\S]*$/, '');
-const sendAt = piataWarszawa(data);
+const sendAt = godzinaWysylki(data);
 
 console.log(`${data} | ${m.subject} | wysyłka ${sendAt}`);
 if (process.env.PROBA) { fs.writeFileSync('podglad-maila.html', m.html); console.log('PROBA: zapisano podglad-maila.html, nic nie wysłano.'); process.exit(0); }
 if (!KEY) { console.error('Brak KIT_API_KEY.'); process.exit(1); }
-if (!SEGMENT) { console.error(`Brak KIT_SEGMENT_${LANG.toUpperCase()} – bez segmentu mail poszedłby do wszystkich. Nie wysyłam.`); process.exit(1); }
+if (!SEGMENT) { console.log(`::warning::Brak segmentu Kit dla ${LANG.toUpperCase()} (src/lib/jezyki.js) – bez segmentu mail poszedłby do wszystkich. Nie wysyłam.`); process.exit(0); }
 const istniejacy = await znajdz(opis);
 if (istniejacy && !process.env.NADPISZ) { console.log('Już zaplanowany – pomijam.'); process.exit(0); }
 

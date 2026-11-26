@@ -1,5 +1,6 @@
 import csv from '../data/cytaty.csv?raw';
 import { myslNaDzien } from './powtorka.js';
+import { wlaczone, sciezka } from './jezyki.js';
 
 function parseCSV(text) {
   const rows = []; let row = []; let f = ''; let q = false;
@@ -25,9 +26,11 @@ function dzisiaj() {
   return process.env.PODGLAD_DATA || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
 }
 
+let CACHE;
 export function wszystkie() {
+  if (CACHE) return CACHE;
   const [, ...rows] = parseCSV(csv);
-  return rows
+  return CACHE = rows
     .map(r => Object.fromEntries(KEYS.map((k, i) => [k, (r[i] ?? '').trim()])))
     .filter(c => ['zatwierdzony', 'opublikowany'].includes(c.status));
 }
@@ -36,28 +39,29 @@ export function wJezyku(lang) {
   return wszystkie().filter(c => c.jezyk === lang.toUpperCase()).sort((a, b) => a.data.localeCompare(b.data));
 }
 
+export function opublikowane(lang) {
+  const dzis = dzisiaj();
+  return wJezyku(lang).filter(c => c.data <= dzis);
+}
+
+// Języki tej wersji strony: włączone (src/lib/jezyki.js) i z co najmniej jedną opublikowaną myślą.
+export const jezykiStrony = () => wlaczone().filter(l => opublikowane(l).length > 0);
+
 // Myśl dnia: ta z dzisiejszą datą (czas Warszawy); gdy jej brak – powtórka z archiwum. Strona budowana codziennie.
 export function myslDnia(lang) {
   const lista = wJezyku(lang);
   return myslNaDzien(lista, dzisiaj()) ?? lista[0];
 }
 
-export function opublikowane(lang) {
-  const dzis = dzisiaj();
-  return wJezyku(lang).filter(c => c.data <= dzis);
-}
+export const sciezkaMysli = c => sciezka(c.jezyk.toLowerCase(), 'mysl', c.id);
 
-// Odpowiednik myśli w drugim języku (ścieżka) albo null.
-export function paraMysli(c) {
-  const drugi = c.jezyk.toLowerCase() === 'pl' ? 'en' : 'pl';
-  const para = opublikowane(drugi).find(x => x.data === c.data);
-  return para ? (drugi === 'pl' ? `/pl/mysl/${para.id}/` : `/en/thought/${para.id}/`) : null;
-}
-
-// Odpowiednik myśli w drugim języku: ta sama data publikacji (ID są niezależne w PL i EN).
-export function wDrugimJezyku(c) {
-  const drugi = c.jezyk.toLowerCase() === 'pl' ? 'en' : 'pl';
-  const para = opublikowane(drugi).find(x => x.data === c.data);
-  if (para) return drugi === 'pl' ? `/pl/mysl/${para.id}/` : `/en/thought/${para.id}/`;
-  return drugi === 'pl' ? '/pl/' : '/en/';
+// Odpowiedniki myśli w innych językach: ta sama data publikacji (ID są niezależne w każdym języku).
+// Wynik: { pl: '/pl/mysl/001/', en: '/en/thought/001/', … } – razem z samą myślą.
+export function odpowiedniki(c) {
+  const wynik = {};
+  for (const l of jezykiStrony()) {
+    const para = l === c.jezyk.toLowerCase() ? c : opublikowane(l).find(x => x.data === c.data);
+    if (para) wynik[l] = sciezkaMysli(para);
+  }
+  return wynik;
 }

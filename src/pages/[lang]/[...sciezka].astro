@@ -1,0 +1,70 @@
+---
+// Wszystkie strony wszystkich języków. Adresy: src/lib/jezyki.js (np. /pl/mysl/001/, /en/thought/001/, /it/pensiero/001/).
+// Strony O projekcie, Źródła i Prywatność: src/tresci/<język>/<strona>.astro.
+import Uklad from '../../layouts/Uklad.astro';
+import Mysl from '../../layouts/Mysl.astro';
+import Zapis from '../../components/Zapis.astro';
+import Temat from '../../components/Temat.astro';
+import ListaTematow from '../../components/ListaTematow.astro';
+import { JEZYKI, cytuj, sciezka } from '../../lib/jezyki.js';
+import { jezykiStrony, myslDnia, opublikowane, odpowiedniki, sciezkaMysli } from '../../lib/cytaty.js';
+import { tematy, skroc, ldMysl, sciezkaOg } from '../../lib/seo.js';
+import { T } from '../../lib/teksty.js';
+import { dataKrotko } from '../../lib/data.js';
+
+const TRESCI = import.meta.glob('../../tresci/*/*.astro', { eager: true });
+
+export function getStaticPaths() {
+  return jezykiStrony().flatMap(lang => {
+    const s = JEZYKI[lang].s;
+    const str = (sciezka, props) => ({ params: { lang, sciezka }, props: { lang, ...props } });
+    return [
+      str(undefined, { typ: 'glowna' }),
+      str(s.archiwum, { typ: 'archiwum' }),
+      str(s.tematy, { typ: 'tematy' }),
+      str(s.szukaj, { typ: 'szukaj' }),
+      str(s.zapisano, { typ: 'zapisano' }),
+      ...['o', 'zrodla', 'prywatnosc'].map(k => str(s[k], { typ: 'tresc', klucz: k })),
+      ...opublikowane(lang).map(c => str(`${s.mysl}/${c.id}`, { typ: 'mysl', c })),
+      ...tematy(lang).map(temat => str(`${s.tematy}/${temat.slug}`, { typ: 'temat', temat })),
+    ];
+  });
+}
+
+const { lang, typ, c, temat, klucz } = Astro.props;
+const t = T[lang];
+const dzis = typ === 'glowna' ? myslDnia(lang) : null;
+const Tresc = typ === 'tresc' ? (TRESCI[`../../tresci/${lang}/${klucz}.astro`] || TRESCI[`../../tresci/en/${klucz}.astro`]).default : null;
+const tytulMysli = c && `${cytuj(lang, skroc(c.cytat, 62))} – ${t.jp2}`;
+const opisMysli = c && skroc(`${cytuj(lang, c.cytat)} – ${t.jp2}, ${c.dokument}. ${c.komentarz}`, 158);
+const altMysli = c && odpowiedniki(c);
+---
+{typ === 'glowna' && <Uklad lang={lang} strona="">{dzis && <Mysl c={dzis} lang={lang}><Zapis lang={lang} /></Mysl>}</Uklad>}
+
+{typ === 'mysl' && <Uklad lang={lang} tytulPelny={tytulMysli} opis={opisMysli} alt={altMysli} ogObraz={sciezkaOg(c)} ogTyp="article" opublikowano={c.data} ld={ldMysl(c, lang, tytulMysli, t)}>
+  <Mysl c={c} lang={lang} />
+</Uklad>}
+
+{typ === 'archiwum' && <Uklad lang={lang} tytul={t.archiwum} strona="archiwum"><div class="kolumna">
+  <h1>{t.archiwum}</h1>
+  <ul class="lista" data-pagefind-ignore>
+    {opublikowane(lang).reverse().map(x => <li><a href={sciezkaMysli(x)}><span class="l-cytat">{x.cytat}</span><span class="l-data">{dataKrotko(x.data, lang)}, {x.dokument}</span></a></li>)}
+  </ul>
+</div></Uklad>}
+
+{typ === 'tematy' && <ListaTematow lang={lang} />}
+
+{typ === 'temat' && <Temat lang={lang} temat={temat} />}
+
+{typ === 'szukaj' && <Uklad noindex lang={lang} tytul={t.szukaj} strona="szukaj"><div class="kolumna"><h1>{t.szukaj}</h1><link href="/pagefind/pagefind-ui.css" rel="stylesheet" /><script src="/pagefind/pagefind-ui.js" is:inline></script><div id="szukaj"></div><script is:inline>window.addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#szukaj",showSubResults:false}));</script></div></Uklad>}
+
+{typ === 'zapisano' && <Uklad noindex lang={lang} tytul={t.zapisano.tytul} strona="zapisano">
+  <div class="kolumna">
+    <h1>{t.zapisano.tytul}</h1>
+    <p>{t.zapisano.p1}</p>
+    <p>{t.zapisano.p2}</p>
+    <p><a href={sciezka(lang)}>{t.zapisano.wroc}</a></p>
+  </div>
+</Uklad>}
+
+{Tresc && <Tresc />}

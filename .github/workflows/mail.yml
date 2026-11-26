@@ -1,7 +1,7 @@
 name: Mail z myślą dnia
 on:
   schedule:
-    - cron: '15 18 * * *'   # codziennie wieczorem planuje jutrzejszy mail na 5:00 czasu polskiego
+    - cron: '15 18 * * *'   # codziennie wieczorem planuje jutrzejsze maile: 5:00 czasu polskiego (ES, PT: 5:00 Buenos Aires = 08:00 UTC)
   workflow_dispatch:
     inputs:
       data:
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lang: [pl, en]
+        lang: [pl, en, it, es, pt, fr, de]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,8 +30,14 @@ jobs:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
           KIT_TEMPLATE_ID: ${{ vars.KIT_TEMPLATE_ID }}
           LANG_MAIL: ${{ matrix.lang }}
-          KIT_SEGMENT_PL: ${{ vars.KIT_SEGMENT_PL || '610725' }}
-          KIT_SEGMENT_EN: ${{ vars.KIT_SEGMENT_EN || '610726' }}
+          # ID segmentów: src/lib/jezyki.js; zmienne repo KIT_SEGMENT_XX mogą je nadpisać.
+          KIT_SEGMENT_PL: ${{ vars.KIT_SEGMENT_PL }}
+          KIT_SEGMENT_EN: ${{ vars.KIT_SEGMENT_EN }}
+          KIT_SEGMENT_IT: ${{ vars.KIT_SEGMENT_IT }}
+          KIT_SEGMENT_ES: ${{ vars.KIT_SEGMENT_ES }}
+          KIT_SEGMENT_PT: ${{ vars.KIT_SEGMENT_PT }}
+          KIT_SEGMENT_FR: ${{ vars.KIT_SEGMENT_FR }}
+          KIT_SEGMENT_DE: ${{ vars.KIT_SEGMENT_DE }}
           DATA: ${{ inputs.data }}
           PROBA: ${{ inputs.proba }}
           NADPISZ: ${{ inputs.nadpisz }}
