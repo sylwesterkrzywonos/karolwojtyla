@@ -33,7 +33,7 @@ export const JEZYKI = {
     forma: '10246386', segment: '611518', mail: BA,
   },
   pt: {
-    nazwaJezyka: 'Português', loc: 'pt-BR', og: 'pt_BR', q: ['“', '”'], publiczny: false,
+    nazwaJezyka: 'Português', loc: 'pt-BR', og: 'pt_BR', q: ['“', '”'], publiczny: true,
     s: { mysl: 'pensamento', archiwum: 'arquivo', tematy: 'temas', szukaj: 'buscar', o: 'o-projeto', zrodla: 'fontes', prywatnosc: 'privacidade', zapisano: 'inscricao-confirmada' },
     forma: '10246392', segment: '611519', mail: BA,
   },
@@ -43,7 +43,7 @@ export const JEZYKI = {
     forma: '10246397', segment: '611520', mail: W,
   },
   de: {
-    nazwaJezyka: 'Deutsch', loc: 'de-DE', og: 'de_DE', q: ['„', '“'], publiczny: false,
+    nazwaJezyka: 'Deutsch', loc: 'de-DE', og: 'de_DE', q: ['„', '“'], publiczny: true,
     s: { mysl: 'gedanke', archiwum: 'archiv', tematy: 'themen', szukaj: 'suche', o: 'ueber-das-projekt', zrodla: 'quellen', prywatnosc: 'datenschutz', zapisano: 'angemeldet' },
     forma: '10246403', segment: '611522', mail: W,
   },
