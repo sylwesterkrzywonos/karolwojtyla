@@ -1,6 +1,7 @@
 // Wspólne funkcje SEO: ścieżki, skracanie tekstów, tematy, dane strukturalne (schema.org).
 import { opublikowane, sciezkaMysli } from './cytaty.js';
 import { JEZYKI, sciezka } from './jezyki.js';
+import { zastapioneTematy, sciezkaOkazji } from './okazje.js';
 export { sciezkaMysli };
 
 export const SITE = 'https://karolwojtyla.pl';
@@ -35,7 +36,9 @@ export function tematy(lang) {
       mapa.get(s).cytaty.push(c);
     }
   }
-  return [...mapa.values()].filter(t => t.cytaty.length >= MIN_TEMAT)
+  // Temat, który ma własną stronę „Na okazje” (np. Wielkanoc), nie dostaje drugiej, podobnej strony.
+  const zastapione = zastapioneTematy(lang);
+  return [...mapa.values()].filter(t => t.cytaty.length >= MIN_TEMAT && !zastapione.has(t.slug))
     .sort((a, b) => b.cytaty.length - a.cytaty.length || a.nazwa.localeCompare(b.nazwa, lang));
 }
 
@@ -96,5 +99,31 @@ export function ldTemat(lang, temat, tytul, T) {
       },
     },
     okruszki(url + '#okruszki', [[T.nazwa, `/${lang}/`], [T.tematy, sciezkaTematow(lang)], [temat.nazwa, p]]),
+  ];
+}
+
+export function ldOkazja(lang, o, T) {
+  const p = sciezkaOkazji(lang, o);
+  const url = abs(p);
+  return [
+    {
+      '@type': 'CollectionPage', '@id': url, url, name: o.h1, description: o.opis, inLanguage: LOC[lang],
+      isPartOf: { '@id': abs(`/${lang}/#witryna`) }, about: JP2[lang], breadcrumb: { '@id': url + '#okruszki' },
+      mainEntity: {
+        '@type': 'ItemList', numberOfItems: o.cytaty.length,
+        itemListElement: o.cytaty.map(({ c }, i) => ({
+          '@type': 'ListItem', position: i + 1,
+          item: {
+            '@type': 'Quotation', text: c.cytat, inLanguage: LOC[lang], creator: JP2[lang],
+            isBasedOn: { '@type': 'CreativeWork', name: c.dokument, url: c.link || undefined, datePublished: c.dataDokumentu || undefined },
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'FAQPage', '@id': url + '#pytania', inLanguage: LOC[lang],
+      mainEntity: o.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+    okruszki(url + '#okruszki', [[T.nazwa, `/${lang}/`], [T.okazje.nazwa, sciezka(lang, 'okazje')], [o.nazwa, p]]),
   ];
 }

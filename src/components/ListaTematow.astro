@@ -3,6 +3,7 @@
 import Uklad from '../layouts/Uklad.astro';
 import { T } from '../lib/teksty.js';
 import { tematy, sciezkaTematow } from '../lib/seo.js';
+import { okazje, sciezkaOkazji } from '../lib/okazje.js';
 const { lang } = Astro.props;
 const t = T[lang];
 const lista = tematy(lang);
@@ -14,5 +15,7 @@ const lista = tematy(lang);
     {lista.length
       ? <ul class="chmura">{lista.map(x => <li><a href={`${sciezkaTematow(lang)}${x.slug}/`}>{x.nazwa}<small>{x.cytaty.length}</small></a></li>)}</ul>
       : <p>{t.tematyBrak}</p>}
+    <h2 class="podtytul">{t.okazje.h1}</h2>
+    <ul class="chmura">{okazje(lang).map(o => <li><a href={sciezkaOkazji(lang, o)}>{o.nazwa}</a></li>)}</ul>
   </div>
 </Uklad>

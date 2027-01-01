@@ -108,3 +108,21 @@ h1.data { font-family: var(--sans); line-height: 1.4; }
 .jezyki ul { position: absolute; right: 0; top: calc(100% + .35rem); z-index: 10; margin: 0; padding: .35rem; list-style: none; background: #fff; color: #14213d; border-radius: 1rem; box-shadow: 0 8px 24px rgba(20,33,61,.18); min-width: 10.5rem; }
 .jezyki li a { display: block; white-space: nowrap; }
 .jezyki li b { display: inline-block; width: 1.9rem; }
+
+/* strony „Na okazje” */
+.podtytul { font: 700 1.15rem/1.3 var(--sans); margin: 2.5rem 0 .9rem; }
+.na-okazje { margin: 1rem 0 0; font-size: .95rem; }
+.na-okazje span { color: var(--szary); }
+.okazja h1 { font-size: clamp(2rem, 6.5vw, 2.6rem); margin: 1rem 0 1.2rem; text-wrap: balance; overflow-wrap: break-word; }
+.o-cytaty { list-style: none; padding: 0; margin: 2rem 0 0; }
+.o-cytaty > li { padding: 1.6rem 0; border-top: 1px solid var(--linia); }
+.o-cytaty blockquote { margin: 0; }
+.o-cytaty blockquote p { font-family: var(--display); font-weight: 600; font-size: 1.5rem; line-height: 1.25; margin: 0; text-wrap: pretty; }
+.o-cytaty p { margin: .7rem 0 0; }
+.o-cytaty .o-zrodlo { color: var(--szary); font-size: .9rem; }
+.o-linki { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; font-size: .9rem; }
+.o-kopiuj { font: 600 .9rem var(--sans); padding: .5rem 1rem; border-radius: 999px; border: 1.5px solid var(--linia); background: var(--tlo); color: var(--atrament); cursor: pointer; }
+.o-kopiuj:hover { border-color: var(--atrament); }
+.okazja .tresc h3 { font: 700 1rem/1.4 var(--sans); margin: 1.2rem 0 .2rem; }
+.okazja .tresc p { margin: 0 0 .6rem; }
+.razem { white-space: nowrap; }

@@ -1,0 +1,19 @@
+---
+// Indeks okazji (/pl/okazje/, /en/occasions/ …).
+import Uklad from '../layouts/Uklad.astro';
+import { T } from '../lib/teksty.js';
+import { okazje, sciezkaOkazji } from '../lib/okazje.js';
+import { skroc } from '../lib/seo.js';
+import { cytuj } from '../lib/jezyki.js';
+const { lang } = Astro.props;
+const t = T[lang];
+---
+<Uklad lang={lang} tytulPelny={t.okazje.h1} opis={skroc(t.okazje.opis, 158)} strona="okazje">
+  <div class="kolumna" data-pagefind-ignore="all">
+    <h1>{t.okazje.h1}</h1>
+    <p class="wstep">{t.okazje.opis}</p>
+    <ul class="lista">
+      {okazje(lang).map(o => <li><a href={sciezkaOkazji(lang, o)}><span class="l-cytat">{o.nazwa}</span><span class="l-data">{cytuj(lang, skroc(o.cytaty[0].c.cytat, 90))}</span></a></li>)}
+    </ul>
+  </div>
+</Uklad>
