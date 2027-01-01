@@ -4,9 +4,11 @@ import { dataSlownie, dataKrotko } from '../lib/data.js';
 import Udostepnij from '../components/Udostepnij.astro';
 import { tematy, tematyMysli, slug, sciezkaTematow } from '../lib/seo.js';
 import { cytuj } from '../lib/jezyki.js';
+import { okazjeMysli, sciezkaOkazji } from '../lib/okazje.js';
 const { c, lang } = Astro.props;
 const t = T[lang];
 const istniejace = new Set(tematy(lang).map(x => x.slug));
+const okazje = okazjeMysli(c, lang);
 const linkiTematow = tematyMysli(c).filter(n => istniejace.has(slug(n))).map(n => ({ n, href: sciezkaTematow(lang) + slug(n) + '/' }));
 ---
 <article>
@@ -23,6 +25,7 @@ const linkiTematow = tematyMysli(c).filter(n => istniejace.has(slug(n))).map(n =
       {c.komentarz && <section class="karta refleksja"><h2>{t.komentarz}</h2><p>{c.komentarz}</p></section>}
     </div>
     {linkiTematow.length > 0 && <nav class="tematy-mysli" aria-label={t.tematyMysli} data-pagefind-ignore>{linkiTematow.map(x => <a href={x.href}>#{x.n}</a>)}</nav>}
+    {okazje.length > 0 && <nav class="na-okazje" aria-label={t.okazje.nazwa} data-pagefind-ignore><span>{t.okazje.pasuje}:</span> {okazje.map((o, i) => <>{i > 0 && ', '}<a href={sciezkaOkazji(lang, o)}>{o.nazwa}</a></>)}</nav>}
     <Udostepnij c={c} lang={lang} />
     {c.link && <a class="do-dokumentu" href={c.link} rel="noopener">{t.czytaj}</a>}
     <slot />

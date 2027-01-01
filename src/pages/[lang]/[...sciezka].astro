@@ -6,9 +6,12 @@ import Mysl from '../../layouts/Mysl.astro';
 import Zapis from '../../components/Zapis.astro';
 import Temat from '../../components/Temat.astro';
 import ListaTematow from '../../components/ListaTematow.astro';
+import Okazja from '../../components/Okazja.astro';
+import ListaOkazji from '../../components/ListaOkazji.astro';
 import { JEZYKI, cytuj, sciezka } from '../../lib/jezyki.js';
 import { jezykiStrony, myslDnia, opublikowane, odpowiedniki, sciezkaMysli } from '../../lib/cytaty.js';
 import { tematy, skroc, ldMysl, sciezkaOg } from '../../lib/seo.js';
+import { okazje } from '../../lib/okazje.js';
 import { T } from '../../lib/teksty.js';
 import { dataKrotko } from '../../lib/data.js';
 
@@ -26,12 +29,14 @@ export function getStaticPaths() {
       str(s.zapisano, { typ: 'zapisano' }),
       ...['o', 'zrodla', 'prywatnosc'].map(k => str(s[k], { typ: 'tresc', klucz: k })),
       ...opublikowane(lang).map(c => str(`${s.mysl}/${c.id}`, { typ: 'mysl', c })),
+      str(s.okazje, { typ: 'okazje' }),
+      ...okazje(lang).map(okazja => str(`${s.okazje}/${okazja.slug}`, { typ: 'okazja', okazja })),
       ...tematy(lang).map(temat => str(`${s.tematy}/${temat.slug}`, { typ: 'temat', temat })),
     ];
   });
 }
 
-const { lang, typ, c, temat, klucz } = Astro.props;
+const { lang, typ, c, temat, okazja, klucz } = Astro.props;
 const t = T[lang];
 const dzis = typ === 'glowna' ? myslDnia(lang) : null;
 const Tresc = typ === 'tresc' ? (TRESCI[`../../tresci/${lang}/${klucz}.astro`] || TRESCI[`../../tresci/en/${klucz}.astro`]).default : null;
@@ -55,6 +60,10 @@ const altMysli = c && odpowiedniki(c);
 {typ === 'tematy' && <ListaTematow lang={lang} />}
 
 {typ === 'temat' && <Temat lang={lang} temat={temat} />}
+
+{typ === 'okazje' && <ListaOkazji lang={lang} />}
+
+{typ === 'okazja' && <Okazja lang={lang} okazja={okazja} />}
 
 {typ === 'szukaj' && <Uklad noindex lang={lang} tytul={t.szukaj} strona="szukaj"><div class="kolumna"><h1>{t.szukaj}</h1><link href="/pagefind/pagefind-ui.css" rel="stylesheet" /><script src="/pagefind/pagefind-ui.js" is:inline></script><div id="szukaj"></div><script is:inline>window.addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#szukaj",showSubResults:false}));</script></div></Uklad>}
 

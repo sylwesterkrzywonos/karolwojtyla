@@ -1,0 +1,54 @@
+---
+// Strona jednej okazji: wstęp, cytaty z naszym komentarzem, rada, pytania. Dane: src/lib/okazje.js.
+import Uklad from '../layouts/Uklad.astro';
+import Zapis from './Zapis.astro';
+import { T } from '../lib/teksty.js';
+import { dataKrotko } from '../lib/data.js';
+import { ldOkazja, sciezkaMysli } from '../lib/seo.js';
+import { cytuj, sciezka } from '../lib/jezyki.js';
+import { okazje, odpowiednikiOkazji, sciezkaOkazji } from '../lib/okazje.js';
+const { lang, okazja: o } = Astro.props;
+const t = T[lang];
+const L = t.okazje;
+const zrodlo = c => [c.dokument, c.nr && (/^\d/.test(c.nr) ? `${t.nr} ${c.nr}` : c.nr), c.dataDokumentu && dataKrotko(c.dataDokumentu, lang)].filter(Boolean).join(', ');
+// Imię papieża w nagłówku nie łamie się między wierszami.
+const h1 = o.h1.split(/(Jana Pawła II|John Paul II|Giovanni Paolo II|Juan Pablo II|João Paulo II|Jean-Paul II|Johannes Paul II\.)/);
+const inne = okazje(lang).filter(x => x.k !== o.k);
+---
+<Uklad lang={lang} tytulPelny={o.tytul} opis={o.opis} alt={odpowiednikiOkazji(o.k)} ogObraz={`/og/${lang}/okazje/${o.slug}.png`} ld={ldOkazja(lang, o, t)}>
+  <div class="kolumna okazja">
+    <p data-pagefind-ignore><a href={sciezka(lang, 'okazje')}>← {L.nazwa}</a></p>
+    <h1>{h1.map((x, i) => i % 2 ? <span class="razem">{x}</span> : x)}</h1>
+    <p>{o.wstep}</p>
+    <ol class="o-cytaty">
+      {o.cytaty.map(({ c, uwaga, maStrone }) => <li>
+        <blockquote cite={c.link || undefined}><p>{cytuj(lang, c.cytat)}</p></blockquote>
+        <p class="o-zrodlo">{t.jp2}, <cite>{c.dokument}</cite>{zrodlo(c).slice(c.dokument.length)}</p>
+        <p>{uwaga}</p>
+        <p class="o-linki" data-pagefind-ignore>
+          <button type="button" class="o-kopiuj" data-tekst={`${cytuj(lang, c.cytat)} – ${t.jp2}, ${zrodlo(c)}`} data-ok={t.ud.skopiowano}>{L.kopiuj}</button>
+          {maStrone && <a href={sciezkaMysli(c)}>{L.mysl}</a>}
+          {c.link && <a href={c.link} rel="noopener">{L.zrodlo}</a>}
+        </p>
+      </li>)}
+    </ol>
+    <section class="tresc">
+      <h2>{o.rada[0]}</h2>
+      <p>{o.rada[1]}</p>
+    </section>
+    <section class="tresc">
+      <h2>{L.pytania}</h2>
+      {o.faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    </section>
+    <Zapis lang={lang} />
+    <nav data-pagefind-ignore aria-label={L.inne}>
+      <h2 class="podtytul">{L.inne}</h2>
+      <ul class="chmura">{inne.map(x => <li><a href={sciezkaOkazji(lang, x)}>{x.nazwa}</a></li>)}</ul>
+    </nav>
+  </div>
+  <script is:inline>
+  document.querySelectorAll('.o-kopiuj').forEach(b => {
+    b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.tekst); const t = b.textContent; b.textContent = b.dataset.ok; setTimeout(() => b.textContent = t, 2000); } catch {} };
+  });
+  </script>
+</Uklad>

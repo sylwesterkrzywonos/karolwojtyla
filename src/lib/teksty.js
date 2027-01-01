@@ -6,6 +6,7 @@ const nb = ' ';
 
 export const T = {
   pl: {
+    okazje: { nazwa: 'Na okazje', opis: 'Cytaty św. Jana Pawła II na ślub, chrzest, komunię, bierzmowanie, pogrzeb, święta i inne okazje. Krótkie, ze źródłem z vatican.va i wskazówką, gdzie pasują.', h1: 'Cytaty Jana Pawła II na różne okazje', pasuje: 'Pasuje na okazję', kopiuj: 'Kopiuj cytat ze źródłem', mysl: 'Kontekst i komentarz', zrodlo: 'Pełny tekst na vatican.va', pytania: 'Pytania i odpowiedzi', inne: 'Inne okazje' },
     nazwa: 'Myśl dnia – Karol Wojtyła', opis: 'Codziennie jedna krótka myśl św. Jana Pawła II z kontekstem, komentarzem i źródłem z vatican.va.',
     tytulGlowny: 'Myśl dnia – Karol Wojtyła | Cytaty św. Jana Pawła II na każdy dzień',
     h1: 'myśl dnia św. Jana Pawła II', jp2: 'św. Jan Paweł II',
@@ -35,6 +36,7 @@ export const T = {
     },
   },
   en: {
+    okazje: { nazwa: 'Occasions', opis: 'Quotes from St John Paul II for weddings, baptisms, First Communion, Confirmation, funerals, holidays and more. Short, with the source on vatican.va and a note on where each one fits.', h1: 'John Paul II quotes for every occasion', pasuje: 'Suits this occasion', kopiuj: 'Copy quote with source', mysl: 'Context and reflection', zrodlo: 'Full text on vatican.va', pytania: 'Questions and answers', inne: 'Other occasions' },
     nazwa: 'Thought of the Day – Karol Wojtyła', opis: 'One short thought of St John Paul II each day, with context, a reflection and the source on vatican.va.',
     tytulGlowny: 'Thought of the Day – Karol Wojtyła | Daily quotes from St John Paul II',
     h1: "St John Paul II's thought of the day", jp2: 'St John Paul II',
@@ -64,6 +66,7 @@ export const T = {
     },
   },
   it: {
+    okazje: { nazwa: 'Occasioni', opis: 'Frasi di san Giovanni Paolo II per matrimonio, battesimo, comunione, cresima, funerale, feste e altre occasioni. Brevi, con la fonte su vatican.va e un consiglio su quando usarle.', h1: 'Frasi di Giovanni Paolo II per ogni occasione', pasuje: 'Adatta a questa occasione', kopiuj: 'Copia la frase con la fonte', mysl: 'Contesto e riflessione', zrodlo: 'Testo completo su vatican.va', pytania: 'Domande e risposte', inne: 'Altre occasioni' },
     nazwa: 'Pensiero del giorno – Karol Wojtyła', opis: 'Ogni giorno un breve pensiero di san Giovanni Paolo II, con il contesto, una riflessione e la fonte su vatican.va.',
     tytulGlowny: 'Pensiero del giorno – Karol Wojtyła | Citazioni di san Giovanni Paolo II per ogni giorno',
     h1: 'pensiero del giorno di san Giovanni Paolo II', jp2: 'San Giovanni Paolo II',
@@ -93,6 +96,7 @@ export const T = {
     },
   },
   es: {
+    okazje: { nazwa: 'Ocasiones', opis: 'Frases de san Juan Pablo II para bodas, bautizos, comuniones, confirmaciones, funerales, fiestas y otras ocasiones. Breves, con su fuente en vatican.va y una nota sobre cuándo usarlas.', h1: 'Frases de Juan Pablo II para cada ocasión', pasuje: 'Para esta ocasión', kopiuj: 'Copiar la frase con su fuente', mysl: 'Contexto y reflexión', zrodlo: 'Texto completo en vatican.va', pytania: 'Preguntas y respuestas', inne: 'Otras ocasiones' },
     nazwa: 'Pensamiento del día – Karol Wojtyła', opis: 'Cada día un breve pensamiento de san Juan Pablo II, con su contexto, una reflexión y la fuente en vatican.va.',
     tytulGlowny: 'Pensamiento del día – Karol Wojtyła | Frases de san Juan Pablo II para cada día',
     h1: 'pensamiento del día de san Juan Pablo II', jp2: 'San Juan Pablo II',
@@ -122,6 +126,7 @@ export const T = {
     },
   },
   pt: {
+    okazje: { nazwa: 'Ocasiões', opis: 'Frases de São João Paulo II para casamento, batizado, primeira comunhão, crisma, luto, festas e outras ocasiões. Curtas, com a fonte no vatican.va e uma dica de quando usar.', h1: 'Frases de João Paulo II para cada ocasião', pasuje: 'Para esta ocasião', kopiuj: 'Copiar a frase com a fonte', mysl: 'Contexto e reflexão', zrodlo: 'Texto completo no vatican.va', pytania: 'Perguntas e respostas', inne: 'Outras ocasiões' },
     nazwa: 'Pensamento do dia – Karol Wojtyła', opis: 'Todos os dias um breve pensamento de São João Paulo II, com o contexto, uma reflexão e a fonte no vatican.va.',
     tytulGlowny: 'Pensamento do dia – Karol Wojtyła | Frases de São João Paulo II para cada dia',
     h1: 'pensamento do dia de São João Paulo II', jp2: 'São João Paulo II',
@@ -151,6 +156,7 @@ export const T = {
     },
   },
   fr: {
+    okazje: { nazwa: 'Occasions', opis: 'Citations de saint Jean-Paul II pour un mariage, un baptême, une communion, une confirmation, des obsèques, les fêtes et d’autres occasions. Courtes, avec la source sur vatican.va et un conseil d’emploi.', h1: 'Citations de Jean-Paul II pour chaque occasion', pasuje: 'Pour cette occasion', kopiuj: 'Copier la citation et sa source', mysl: 'Contexte et réflexion', zrodlo: 'Texte intégral sur vatican.va', pytania: 'Questions et réponses', inne: 'Autres occasions' },
     nazwa: 'Pensée du jour – Karol Wojtyła', opis: 'Chaque jour, une courte pensée de saint Jean-Paul II, avec son contexte, une réflexion et la source sur vatican.va.',
     tytulGlowny: 'Pensée du jour – Karol Wojtyła | Citations de saint Jean-Paul II pour chaque jour',
     h1: 'pensée du jour de saint Jean-Paul II', jp2: 'Saint Jean-Paul II',
@@ -180,6 +186,7 @@ export const T = {
     },
   },
   de: {
+    okazje: { nazwa: 'Anlässe', opis: 'Zitate des heiligen Johannes Paul II. zu Hochzeit, Taufe, Erstkommunion, Firmung, Trauer, Festtagen und weiteren Anlässen. Kurz, mit Quelle auf vatican.va und einem Hinweis, wofür sie passen.', h1: 'Zitate von Johannes Paul II. für jeden Anlass', pasuje: 'Passt zu diesem Anlass', kopiuj: 'Zitat mit Quelle kopieren', mysl: 'Kontext und Impuls', zrodlo: 'Ganzer Text auf vatican.va', pytania: 'Fragen und Antworten', inne: 'Weitere Anlässe' },
     nazwa: 'Gedanke des Tages – Karol Wojtyła', opis: 'Jeden Tag ein kurzer Gedanke des heiligen Johannes Paul II., mit Kontext, einem Impuls und der Quelle auf vatican.va.',
     tytulGlowny: 'Gedanke des Tages – Karol Wojtyła | Zitate des heiligen Johannes Paul II. für jeden Tag',
     h1: 'Gedanke des Tages des heiligen Johannes Paul II.', jp2: 'Hl. Johannes Paul II.',
