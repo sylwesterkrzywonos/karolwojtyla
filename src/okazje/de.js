@@ -103,7 +103,7 @@ export default [
     h1: "Zitate von Johannes Paul II. für Kranke",
     wstep: "Johannes Paul II. hat den Welttag der Kranken eingeführt, der jedes Jahr am 11. Februar begangen wird. Er war selbst oft Patient, nach dem Attentat 1981 und in seinen letzten Jahren. Diese Sätze versprechen keine Heilung. Sie sagen, dass niemand vergessen ist.",
     c: [
-      ["109", "Zum Verschicken vor einer Operation oder an einem schlechten Tag. Im Text spricht Maria, zu jedem einzeln."],
+      ["109", "Zum Verschicken vor einer Operation oder an einem schlechten Tag. Im Text spricht die Kirche, zu jedem Leidenden einzeln."],
       ["044", "Über Jesus, der den Schmerz des Leibes und den der Seele bemerkte. Für jemanden mit einer Krankheit, die man nicht sieht."],
       ["134", "Für Pflegende, Ärzte und Angehörige: An ihrer Arbeit wird Liebe glaubwürdig."],
       ["166", "An die Kranken selbst gerichtet. Der Satz sieht in ihnen Menschen, die etwas zu geben haben."],

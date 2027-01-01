@@ -105,7 +105,7 @@ export default [
     h1: "Frases de Juan Pablo II para enfermos",
     wstep: "Juan Pablo II creó la Jornada Mundial del Enfermo, que se celebra cada 11 de febrero. Él mismo fue paciente muchas veces, tras el atentado de 1981 y en sus últimos años. Estas frases no prometen la curación. Dicen a quien sufre que nadie lo ha olvidado.",
     c: [
-      ["109", "Para enviar por mensaje antes de una operación o en un mal día. En el texto es María quien lo dice, a cada uno."],
+      ["109", "Para enviar por mensaje antes de una operación o en un mal día. En el texto es la Iglesia quien lo dice, a cada persona que sufre."],
       ["044", "Habla de Jesús, que notaba el dolor del cuerpo y el del alma. Para quien tiene una enfermedad que no se ve."],
       ["134", "Para enfermeros, médicos y familiares: con su trabajo, el amor se vuelve creíble."],
       ["166", "Dirigida a los propios enfermos. Los trata como personas que tienen algo que dar."],

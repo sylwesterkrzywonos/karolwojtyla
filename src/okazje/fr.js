@@ -105,7 +105,7 @@ export default [
     h1: "Citations de Jean-Paul II pour les malades",
     wstep: "Jean-Paul II a créé la Journée mondiale du malade, célébrée chaque 11 février. Il a lui-même souvent été patient, après l’attentat de 1981 et dans ses dernières années. Ces phrases ne promettent pas la guérison. Elles disent à celui qui souffre qu’il n’est pas oublié.",
     c: [
-      ["109", "À envoyer avant une opération ou un jour difficile. Dans le texte, c’est Marie qui le dit, à chacun."],
+      ["109", "À envoyer avant une opération ou un jour difficile. Dans le texte, c’est l’Église qui le dit, à chaque personne qui souffre."],
       ["044", "Elle parle de Jésus, attentif à la douleur du corps et à celle de l’âme. Pour une maladie qui ne se voit pas."],
       ["134", "Pour les infirmiers, les médecins et les proches : leur travail rend l’amour crédible."],
       ["166", "Adressée aux malades eux-mêmes. Elle voit en eux des personnes qui ont quelque chose à donner."],

@@ -105,7 +105,7 @@ export default [
     h1: "John Paul II quotes for the sick",
     wstep: "John Paul II created the World Day of the Sick, kept every year on 11 February. He was often a patient himself, after the attempt on his life in 1981 and in his last years. These lines do not promise a cure. They tell a sick person that they are not forgotten.",
     c: [
-      ["109", "The one to send by text before an operation or on a bad day. In the original it is Mary who says it, to each person in turn."],
+      ["109", "The one to send by text before an operation or on a bad day. In the original it is the Church that says it, to each person who is suffering."],
       ["044", "About Jesus, who noticed pain in the body and in the soul. Good for someone whose illness cannot be seen."],
       ["134", "For nurses, doctors and family. It says that their work is love in its most concrete form."],
       ["166", "Addressed to the sick themselves. It treats them as people with something to give."],

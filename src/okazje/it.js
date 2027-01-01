@@ -105,7 +105,7 @@ export default [
     h1: "Frasi di Giovanni Paolo II per i malati",
     wstep: "Giovanni Paolo II istituì la Giornata mondiale del malato, che si celebra ogni 11 febbraio. Fu più volte paziente lui stesso, dopo l’attentato del 1981 e negli ultimi anni. Queste frasi non promettono la guarigione: dicono a chi soffre che non è dimenticato.",
     c: [
-      ["109", "Da mandare con un messaggio prima di un’operazione o in una giornata storta. Nel testo è Maria a dirlo, a ciascuno."],
+      ["109", "Da mandare con un messaggio prima di un’operazione o in una giornata storta. Nel testo è la Chiesa a dirlo, a chiunque soffra."],
       ["044", "Parla di Gesù, che si accorgeva del dolore del corpo e di quello dell’anima. Per chi ha una malattia che non si vede."],
       ["134", "Per infermieri, medici e familiari: il loro lavoro rende credibile l’amore."],
       ["166", "Rivolta proprio ai malati. Li considera persone che hanno qualcosa da dare."],
